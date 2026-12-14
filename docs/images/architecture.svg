@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" width="1280" height="900" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+<marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+<style>
+.band{rx:14;stroke-width:1.5}
+.lbl{font-size:13px;font-weight:700;letter-spacing:.06em;fill:#333}
+.box{fill:#fff;stroke:#9aa4b2;stroke-width:1.2;rx:8}
+.t{font-size:13px;font-weight:600;fill:#1b1b1b}
+.s{font-size:11px;fill:#555}
+.f{font-size:12px;fill:#333}
+.note{font-size:11.5px;fill:#c2410c;font-weight:600}
+</style></defs>
+<rect width="1280" height="900" fill="#fbfbfc"/>
+<text x="40" y="38" font-size="20" font-weight="700" fill="#111">Evidentia — frontend architecture (layered, feature-based, React + Redux Toolkit)</text>
+<rect class="band" x="30" y="58" width="1220" height="150" fill="#eef4fd" stroke="#9cbfe8"/>
+<text class="lbl" x="44" y="80">APP — composition root</text>
+<rect class="box" x="50" y="92" width="190" height="98" style="fill:#fff"/>
+<text class="t" x="145.0" y="112" text-anchor="middle">main.tsx / bootstrap</text>
+<text class="s" x="145.0" y="129" text-anchor="middle">creates services → store</text>
+<text class="s" x="145.0" y="143" text-anchor="middle">binds 401 handler</text>
+<text class="s" x="145.0" y="157" text-anchor="middle">restores settings</text>
+<rect class="box" x="258" y="92" width="210" height="98" style="fill:#fff"/>
+<text class="t" x="363.0" y="112" text-anchor="middle">services.ts</text>
+<text class="s" x="363.0" y="129" text-anchor="middle">DI container: HttpClient</text>
+<text class="s" x="363.0" y="143" text-anchor="middle">(mock | REST) + feature APIs</text>
+<text class="s" x="363.0" y="157" text-anchor="middle">satisfies *Deps interfaces</text>
+<rect class="box" x="486" y="92" width="200" height="98" style="fill:#fff"/>
+<text class="t" x="586.0" y="112" text-anchor="middle">store.ts</text>
+<text class="s" x="586.0" y="129" text-anchor="middle">Redux Toolkit store</text>
+<text class="s" x="586.0" y="143" text-anchor="middle">thunk extra = services</text>
+<text class="s" x="586.0" y="157" text-anchor="middle">listener middleware</text>
+<rect class="box" x="704" y="92" width="230" height="98" style="fill:#fff"/>
+<text class="t" x="819.0" y="112" text-anchor="middle">listeners.ts (mediator)</text>
+<text class="s" x="819.0" y="129" text-anchor="middle">run finished → notify, refresh case</text>
+<text class="s" x="819.0" y="143" text-anchor="middle">evidence changed → mark stale</text>
+<text class="s" x="819.0" y="157" text-anchor="middle">settings → persist + network</text>
+<text class="s" x="819.0" y="171" text-anchor="middle">rejected thunk → error toast</text>
+<rect class="box" x="952" y="92" width="280" height="98" style="fill:#fff"/>
+<text class="t" x="1092.0" y="112" text-anchor="middle">providers · router · AppLayout</text>
+<text class="s" x="1092.0" y="129" text-anchor="middle">&lt;Provider&gt; + &lt;DependencyProvider&gt;</text>
+<text class="s" x="1092.0" y="143" text-anchor="middle">lazy routes, RequireAuth guard</text>
+<text class="s" x="1092.0" y="157" text-anchor="middle">shell: nav, bell, user menu, toasts</text>
+<rect class="band" x="30" y="226" width="1220" height="92" fill="#f3efff" stroke="#c3b6f3"/>
+<text class="lbl" x="44" y="248">PAGES — compose features, no business logic</text>
+<rect class="box" x="50.0" y="256" width="136" height="44" style="fill:#faf8ff"/>
+<text class="t" x="118.0" y="283.0" text-anchor="middle">Login</text>
+<rect class="box" x="199.14285714285714" y="256" width="136" height="44" style="fill:#faf8ff"/>
+<text class="t" x="267.1428571428571" y="283.0" text-anchor="middle">Dashboard</text>
+<rect class="box" x="348.2857142857143" y="256" width="136" height="44" style="fill:#faf8ff"/>
+<text class="t" x="416.2857142857143" y="283.0" text-anchor="middle">Cases</text>
+<rect class="box" x="497.42857142857144" y="256" width="136" height="44" style="fill:#faf8ff"/>
+<text class="t" x="565.4285714285714" y="283.0" text-anchor="middle">CaseWorkspace</text>
+<rect class="box" x="646.5714285714286" y="256" width="136" height="44" style="fill:#faf8ff"/>
+<text class="t" x="714.5714285714286" y="283.0" text-anchor="middle">Agent runs</text>
+<rect class="box" x="795.7142857142857" y="256" width="136" height="44" style="fill:#faf8ff"/>
+<text class="t" x="863.7142857142857" y="283.0" text-anchor="middle">Notifications</text>
+<rect class="box" x="944.8571428571429" y="256" width="136" height="44" style="fill:#faf8ff"/>
+<text class="t" x="1012.8571428571429" y="283.0" text-anchor="middle">Settings</text>
+<rect class="box" x="1094.0" y="256" width="136" height="44" style="fill:#faf8ff"/>
+<text class="t" x="1162.0" y="283.0" text-anchor="middle">Profile</text>
+<rect class="band" x="30" y="336" width="1220" height="300" fill="#eefaf1" stroke="#9fd6ad"/>
+<text class="lbl" x="44" y="358">FEATURES — independent vertical slices, public API = index.ts</text>
+<rect class="box" x="50.0" y="366" width="158" height="254" style="fill:#fff"/>
+<text class="t" x="129.0" y="386" text-anchor="middle">auth</text>
+<text class="s" x="129.0" y="402" text-anchor="middle">login, session,</text>
+<text class="s" x="129.0" y="415" text-anchor="middle">profile</text>
+<rect x="60.0" y="432" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="129.0" y="448" text-anchor="middle" font-weight="600">containers</text>
+<text class="s" x="129.0" y="462" text-anchor="middle">connect store ↔ UI</text>
+<rect x="60.0" y="478" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="129.0" y="494" text-anchor="middle" font-weight="600">ui</text>
+<text class="s" x="129.0" y="508" text-anchor="middle">presentational</text>
+<rect x="60.0" y="524" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="129.0" y="540" text-anchor="middle" font-weight="600">model</text>
+<text class="s" x="129.0" y="554" text-anchor="middle">slice · thunks · selectors</text>
+<rect x="60.0" y="570" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="129.0" y="586" text-anchor="middle" font-weight="600">api</text>
+<text class="s" x="129.0" y="600" text-anchor="middle">data access (HttpClient)</text>
+<rect class="box" x="220.33333333333334" y="366" width="158" height="254" style="fill:#fff"/>
+<text class="t" x="299.33333333333337" y="386" text-anchor="middle">cases</text>
+<text class="s" x="299.33333333333337" y="402" text-anchor="middle">CRUD, filters,</text>
+<text class="s" x="299.33333333333337" y="415" text-anchor="middle">summary</text>
+<rect x="230.33333333333334" y="432" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="299.33333333333337" y="448" text-anchor="middle" font-weight="600">containers</text>
+<text class="s" x="299.33333333333337" y="462" text-anchor="middle">connect store ↔ UI</text>
+<rect x="230.33333333333334" y="478" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="299.33333333333337" y="494" text-anchor="middle" font-weight="600">ui</text>
+<text class="s" x="299.33333333333337" y="508" text-anchor="middle">presentational</text>
+<rect x="230.33333333333334" y="524" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="299.33333333333337" y="540" text-anchor="middle" font-weight="600">model</text>
+<text class="s" x="299.33333333333337" y="554" text-anchor="middle">slice · thunks · selectors</text>
+<rect x="230.33333333333334" y="570" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="299.33333333333337" y="586" text-anchor="middle" font-weight="600">api</text>
+<text class="s" x="299.33333333333337" y="600" text-anchor="middle">data access (HttpClient)</text>
+<rect class="box" x="390.6666666666667" y="366" width="158" height="254" style="fill:#fff"/>
+<text class="t" x="469.6666666666667" y="386" text-anchor="middle">evidence</text>
+<text class="s" x="469.6666666666667" y="402" text-anchor="middle">registry, stance,</text>
+<text class="s" x="469.6666666666667" y="415" text-anchor="middle">reliability</text>
+<rect x="400.6666666666667" y="432" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="469.6666666666667" y="448" text-anchor="middle" font-weight="600">containers</text>
+<text class="s" x="469.6666666666667" y="462" text-anchor="middle">connect store ↔ UI</text>
+<rect x="400.6666666666667" y="478" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="469.6666666666667" y="494" text-anchor="middle" font-weight="600">ui</text>
+<text class="s" x="469.6666666666667" y="508" text-anchor="middle">presentational</text>
+<rect x="400.6666666666667" y="524" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="469.6666666666667" y="540" text-anchor="middle" font-weight="600">model</text>
+<text class="s" x="469.6666666666667" y="554" text-anchor="middle">slice · thunks · selectors</text>
+<rect x="400.6666666666667" y="570" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="469.6666666666667" y="586" text-anchor="middle" font-weight="600">api</text>
+<text class="s" x="469.6666666666667" y="600" text-anchor="middle">data access (HttpClient)</text>
+<rect class="box" x="561.0" y="366" width="158" height="254" style="fill:#fff7ed"/>
+<text class="t" x="640.0" y="386" text-anchor="middle">investigation</text>
+<text class="s" x="640.0" y="402" text-anchor="middle">multi-agent runs,</text>
+<text class="s" x="640.0" y="415" text-anchor="middle">claims, polling</text>
+<rect x="571.0" y="432" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="640.0" y="448" text-anchor="middle" font-weight="600">containers</text>
+<text class="s" x="640.0" y="462" text-anchor="middle">connect store ↔ UI</text>
+<rect x="571.0" y="478" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="640.0" y="494" text-anchor="middle" font-weight="600">ui</text>
+<text class="s" x="640.0" y="508" text-anchor="middle">presentational</text>
+<rect x="571.0" y="524" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="640.0" y="540" text-anchor="middle" font-weight="600">model</text>
+<text class="s" x="640.0" y="554" text-anchor="middle">slice · thunks · selectors</text>
+<rect x="571.0" y="570" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="640.0" y="586" text-anchor="middle" font-weight="600">api</text>
+<text class="s" x="640.0" y="600" text-anchor="middle">data access (HttpClient)</text>
+<rect class="box" x="731.3333333333334" y="366" width="158" height="254" style="fill:#fff"/>
+<text class="t" x="810.3333333333334" y="386" text-anchor="middle">analytics</text>
+<text class="s" x="810.3333333333334" y="402" text-anchor="middle">KPIs + charts</text>
+<text class="s" x="810.3333333333334" y="415" text-anchor="middle">(DI + useAsync)</text>
+<rect x="741.3333333333334" y="432" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="810.3333333333334" y="448" text-anchor="middle" font-weight="600">containers</text>
+<text class="s" x="810.3333333333334" y="462" text-anchor="middle">connect store ↔ UI</text>
+<rect x="741.3333333333334" y="478" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="810.3333333333334" y="494" text-anchor="middle" font-weight="600">ui</text>
+<text class="s" x="810.3333333333334" y="508" text-anchor="middle">presentational</text>
+<rect x="741.3333333333334" y="524" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="810.3333333333334" y="540" text-anchor="middle" font-weight="600">hooks</text>
+<text class="s" x="810.3333333333334" y="554" text-anchor="middle">useAnalyticsSummary</text>
+<rect x="741.3333333333334" y="570" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="810.3333333333334" y="586" text-anchor="middle" font-weight="600">api</text>
+<text class="s" x="810.3333333333334" y="600" text-anchor="middle">data access (HttpClient)</text>
+<rect class="box" x="901.6666666666667" y="366" width="158" height="254" style="fill:#fff"/>
+<text class="t" x="980.6666666666667" y="386" text-anchor="middle">notifications</text>
+<text class="s" x="980.6666666666667" y="402" text-anchor="middle">inbox, bell,</text>
+<text class="s" x="980.6666666666667" y="415" text-anchor="middle">toasts</text>
+<rect x="911.6666666666667" y="432" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="980.6666666666667" y="448" text-anchor="middle" font-weight="600">containers</text>
+<text class="s" x="980.6666666666667" y="462" text-anchor="middle">connect store ↔ UI</text>
+<rect x="911.6666666666667" y="478" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="980.6666666666667" y="494" text-anchor="middle" font-weight="600">ui</text>
+<text class="s" x="980.6666666666667" y="508" text-anchor="middle">presentational</text>
+<rect x="911.6666666666667" y="524" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="980.6666666666667" y="540" text-anchor="middle" font-weight="600">model</text>
+<text class="s" x="980.6666666666667" y="554" text-anchor="middle">slice · thunks · selectors</text>
+<rect x="911.6666666666667" y="570" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="980.6666666666667" y="586" text-anchor="middle" font-weight="600">api</text>
+<text class="s" x="980.6666666666667" y="600" text-anchor="middle">data access (HttpClient)</text>
+<rect class="box" x="1072.0" y="366" width="158" height="254" style="fill:#fff"/>
+<text class="t" x="1151.0" y="386" text-anchor="middle">settings</text>
+<text class="s" x="1151.0" y="402" text-anchor="middle">theme, prefs,</text>
+<text class="s" x="1151.0" y="415" text-anchor="middle">dev network</text>
+<rect x="1082.0" y="432" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="1151.0" y="448" text-anchor="middle" font-weight="600">containers</text>
+<text class="s" x="1151.0" y="462" text-anchor="middle">connect store ↔ UI</text>
+<rect x="1082.0" y="478" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="1151.0" y="494" text-anchor="middle" font-weight="600">ui</text>
+<text class="s" x="1151.0" y="508" text-anchor="middle">presentational</text>
+<rect x="1082.0" y="524" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="1151.0" y="540" text-anchor="middle" font-weight="600">model</text>
+<text class="s" x="1151.0" y="554" text-anchor="middle">slice · thunks · selectors</text>
+<rect x="1082.0" y="570" width="138" height="38" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="f" x="1151.0" y="586" text-anchor="middle" font-weight="600">api</text>
+<text class="s" x="1151.0" y="600" text-anchor="middle">data access (HttpClient)</text>
+<rect class="band" x="30" y="654" width="600" height="112" fill="#fdf6e7" stroke="#e6c579"/>
+<text class="lbl" x="44" y="676">SHARED — domain-agnostic building blocks</text>
+<rect class="box" x="46" y="684" width="135" height="68" style="fill:#fff"/>
+<text class="t" x="113.5" y="704" text-anchor="middle">ui kit</text>
+<text class="s" x="113.5" y="721" text-anchor="middle">Button, Card,</text>
+<text class="s" x="113.5" y="735" text-anchor="middle">AsyncView…</text>
+<rect class="box" x="191" y="684" width="135" height="68" style="fill:#fff"/>
+<text class="t" x="258.5" y="704" text-anchor="middle">hooks</text>
+<text class="s" x="258.5" y="721" text-anchor="middle">useAsync, usePolling,</text>
+<text class="s" x="258.5" y="735" text-anchor="middle">useDebounced…</text>
+<rect class="box" x="336" y="684" width="135" height="68" style="fill:#fff"/>
+<text class="t" x="403.5" y="704" text-anchor="middle">api/contracts</text>
+<text class="s" x="403.5" y="721" text-anchor="middle">REST DTO</text>
+<text class="s" x="403.5" y="735" text-anchor="middle">types</text>
+<rect class="box" x="481" y="684" width="135" height="68" style="fill:#fff"/>
+<text class="t" x="548.5" y="704" text-anchor="middle">lib · model</text>
+<text class="s" x="548.5" y="721" text-anchor="middle">format, id,</text>
+<text class="s" x="548.5" y="735" text-anchor="middle">sessionCleared</text>
+<rect class="band" x="650" y="654" width="600" height="112" fill="#f1f3f5" stroke="#b5bcc5"/>
+<text class="lbl" x="664" y="676">CORE — infrastructure</text>
+<rect class="box" x="666" y="684" width="135" height="68" style="fill:#fff"/>
+<text class="t" x="733.5" y="704" text-anchor="middle">http</text>
+<text class="s" x="733.5" y="721" text-anchor="middle">HttpClient iface</text>
+<text class="s" x="733.5" y="735" text-anchor="middle">fetch | mock</text>
+<rect class="box" x="811" y="684" width="135" height="68" style="fill:#fff"/>
+<text class="t" x="878.5" y="704" text-anchor="middle">di</text>
+<text class="s" x="878.5" y="721" text-anchor="middle">tokens, provide,</text>
+<text class="s" x="878.5" y="735" text-anchor="middle">useInject</text>
+<rect class="box" x="956" y="684" width="135" height="68" style="fill:#fff"/>
+<text class="t" x="1023.5" y="704" text-anchor="middle">storage</text>
+<text class="s" x="1023.5" y="721" text-anchor="middle">localStorage,</text>
+<text class="s" x="1023.5" y="735" text-anchor="middle">tokenStore</text>
+<rect class="box" x="1101" y="684" width="135" height="68" style="fill:#fff"/>
+<text class="t" x="1168.5" y="704" text-anchor="middle">mock backend</text>
+<text class="s" x="1168.5" y="721" text-anchor="middle">REST routes +</text>
+<text class="s" x="1168.5" y="735" text-anchor="middle">agent engine</text>
+<rect class="band" x="30" y="784" width="1220" height="96" fill="#fff1ec" stroke="#f2a48a"/>
+<text class="lbl" x="44" y="806">BACKEND (behind HttpClient)</text>
+<rect class="box" x="50" y="812" width="560" height="52" style="fill:#fff"/>
+<text class="t" x="330.0" y="832" text-anchor="middle">In-browser mock REST API  (VITE_API_MODE=mock, default)</text>
+<text class="s" x="330.0" y="849" text-anchor="middle">latency / failure simulation · persisted seed data · deterministic agents</text>
+<rect class="box" x="640" y="816" width="84" height="44" style="fill:#fff7ed"/>
+<text class="t" x="682.0" y="843.0" text-anchor="middle">Planner</text>
+<line x1="724" y1="838" x2="736" y2="838" stroke="#555" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect class="box" x="736" y="816" width="84" height="44" style="fill:#fff7ed"/>
+<text class="t" x="778.0" y="843.0" text-anchor="middle">Collector</text>
+<line x1="820" y1="838" x2="832" y2="838" stroke="#555" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect class="box" x="832" y="816" width="84" height="44" style="fill:#fff7ed"/>
+<text class="t" x="874.0" y="843.0" text-anchor="middle">Analyst</text>
+<line x1="916" y1="838" x2="928" y2="838" stroke="#555" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect class="box" x="928" y="816" width="84" height="44" style="fill:#fff7ed"/>
+<text class="t" x="970.0" y="843.0" text-anchor="middle">Verifier</text>
+<line x1="1012" y1="838" x2="1024" y2="838" stroke="#555" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect class="box" x="1024" y="816" width="84" height="44" style="fill:#fff7ed"/>
+<text class="t" x="1066.0" y="843.0" text-anchor="middle">Reporter</text>
+<text class="s" x="1132" y="876" text-anchor="end">simulated LLM agent pipeline (dissertation method)</text>
+<line x1="640" y1="208" x2="640" y2="226" stroke="#555" stroke-width="1.6" marker-end="url(#arr)"/>
+<text class="s" x="648" y="221">routes</text>
+<line x1="640" y1="318" x2="640" y2="336" stroke="#555" stroke-width="1.6" marker-end="url(#arr)"/>
+<text class="s" x="648" y="331">import features only via public API (index.ts)</text>
+<line x1="330" y1="636" x2="330" y2="654" stroke="#555" stroke-width="1.6" marker-end="url(#arr)"/>
+<text class="s" x="338" y="649">depend on</text>
+<line x1="950" y1="636" x2="950" y2="654" stroke="#555" stroke-width="1.6" marker-end="url(#arr)"/>
+<text class="s" x="958" y="649">depend on</text>
+<line x1="950" y1="766" x2="950" y2="784" stroke="#555" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+<text class="s" x="958" y="779">HTTP</text>
+<text class="note" x="704" y="203">mediator: actions in / actions out — features never import each other</text>
+</svg>
