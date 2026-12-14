@@ -90,6 +90,8 @@ Copy `.env.example` to `.env` to change the API mode:
 
 ![Architecture](docs/images/architecture.svg)
 
+Editable source: [`docs/diagrams/architecture.drawio`](docs/diagrams/architecture.drawio). Open it at https://app.diagrams.net (*File → Open from → Device*) or with the draw.io extension for VS Code, then export to SVG/PNG.
+
 The code is split into **layers**. Each layer may depend only on the layers below it:
 
 ```
