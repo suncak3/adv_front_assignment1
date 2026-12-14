@@ -9,3 +9,4 @@ export { Modal } from './Modal';
 export { StatTile } from './StatTile';
 export { ConfidenceMeter } from './ConfidenceMeter';
 export { Field } from './Field';
+export { Brand } from './Brand';

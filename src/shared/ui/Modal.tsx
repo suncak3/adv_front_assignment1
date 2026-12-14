@@ -1,4 +1,5 @@
 import { useRef, type ReactNode } from 'react';
+import { X } from 'lucide-react';
 import { useClickOutside } from '@/shared/hooks/useClickOutside';
 
 interface ModalProps {
@@ -18,7 +19,7 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
         <header className="modal__header">
           <h2>{title}</h2>
           <button type="button" className="icon-btn" aria-label="Close" onClick={onClose}>
-            ×
+            <X size={16} />
           </button>
         </header>
         {children}
