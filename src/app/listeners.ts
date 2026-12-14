@@ -3,7 +3,7 @@ import { storage, STORAGE_KEYS } from '@/core/storage/storage';
 import { login } from '@/features/auth';
 import { createCase, fetchCase } from '@/features/cases';
 import { addEvidence, removeEvidence } from '@/features/evidence';
-import { fetchRun, fetchRuns, isRunActive, runMarkedStale, selectRunById, startRun } from '@/features/investigation';
+import { fetchRun, fetchRuns, isRunActive, runMarkedStale, startRun } from '@/features/investigation';
 import { fetchNotifications, pushNotification, toastShown } from '@/features/notifications';
 import { networkChanged, preferencesChanged, preferencesRestored } from '@/features/settings';
 import type { AppServices } from './services';
@@ -17,31 +17,37 @@ type StartListening = TypedStartListening<RootState, AppDispatch, AppServices>;
  * this module decides how they are connected (mediator / event-driven communication).
  */
 export function registerListeners(startListening: StartListening): void {
-  /* investigation -> notifications, cases: a run reached a terminal state */
+  /* investigation -> notifications, cases: a run reached a terminal state.
+     Any update of runs (single poll or list refresh) is diffed against the previous state,
+     so the transition is detected exactly once, whichever request observes it first. */
   startListening({
-    actionCreator: fetchRun.fulfilled,
-    effect: (action, api) => {
-      const before = selectRunById(api.getOriginalState(), action.payload.id);
-      const run = action.payload;
-      if (!isRunActive(before) || isRunActive(run)) return;
-
-      api.dispatch(fetchCase(run.caseId)); // refresh "last confidence" on the case
+    matcher: isAnyOf(fetchRun.fulfilled, fetchRuns.fulfilled),
+    effect: (_, api) => {
+      const before = api.getOriginalState().investigation.entities;
+      const finished = Object.values(api.getState().investigation.entities).filter(
+        (run) => run && !isRunActive(run) && isRunActive(before[run.id]),
+      );
       const prefs = api.getState().settings.preferences;
-      const ok = run.status === 'completed';
-      const message = ok
-        ? `Agents finished "${run.caseTitle}" with ${Math.round((run.overallConfidence ?? 0) * 100)}% confidence.`
-        : `Investigation of "${run.caseTitle}" failed: ${run.steps.find((s) => s.status === 'failed')?.output ?? 'unknown error'}`;
-      if (prefs.notifyOnRunFinished) {
-        api.dispatch(
-          pushNotification({
-            kind: ok ? 'success' : 'error',
-            title: ok ? 'Investigation completed' : 'Investigation failed',
-            message,
-            link: `/cases/${run.caseId}`,
-          }),
-        );
+
+      for (const run of finished) {
+        if (!run) continue;
+        api.dispatch(fetchCase(run.caseId)); // refresh "last confidence" on the case
+        const ok = run.status === 'completed';
+        const message = ok
+          ? `Agents finished "${run.caseTitle}" with ${Math.round((run.overallConfidence ?? 0) * 100)}% confidence.`
+          : `Investigation of "${run.caseTitle}" failed: ${run.steps.find((s) => s.status === 'failed')?.output ?? 'unknown error'}`;
+        if (prefs.notifyOnRunFinished) {
+          api.dispatch(
+            pushNotification({
+              kind: ok ? 'success' : 'error',
+              title: ok ? 'Investigation completed' : 'Investigation failed',
+              message,
+              link: `/cases/${run.caseId}`,
+            }),
+          );
+        }
+        if (prefs.showToasts) api.dispatch(toastShown({ kind: ok ? 'success' : 'error', message }));
       }
-      if (prefs.showToasts) api.dispatch(toastShown({ kind: ok ? 'success' : 'error', message }));
     },
   });
 
