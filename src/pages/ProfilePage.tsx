@@ -6,7 +6,7 @@ export default function ProfilePage() {
   useDocumentTitle('Profile');
   return (
     <>
-      <PageHeader title="Profile" />
+      <PageHeader eyebrow="Account · Profile" title="Profile" />
       <Card>
         <ProfileContainer />
       </Card>

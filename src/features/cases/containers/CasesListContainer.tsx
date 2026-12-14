@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Plus } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { useDebouncedValue } from '@/shared/hooks';
@@ -45,8 +46,12 @@ export function CasesListContainer() {
 
   return (
     <Card
-      title="All cases"
-      actions={<Button onClick={openForm}>+ New case</Button>}
+      title={`Case files · ${cases.length}`}
+      actions={
+        <Button size="sm" onClick={openForm}>
+          <Plus size={14} /> New case
+        </Button>
+      }
       padded={false}
     >
       <div className="card__body card__body--tight">

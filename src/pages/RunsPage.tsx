@@ -6,7 +6,7 @@ export default function RunsPage() {
   useDocumentTitle('Agent runs');
   return (
     <>
-      <PageHeader title="Agent runs" subtitle="History of multi-agent investigations across all cases" />
+      <PageHeader eyebrow="Workspace · Agent runs" title="Agent runs" subtitle="History of multi-agent investigations across all cases" />
       <RunsOverviewContainer />
     </>
   );

@@ -8,7 +8,7 @@ interface Props {
 export function CitationChip({ id, title, onClick }: Props) {
   return (
     <button type="button" className="citation" title={title ?? id} onClick={() => onClick?.(id)} disabled={!onClick}>
-      [{id}]
+      {id}
     </button>
   );
 }

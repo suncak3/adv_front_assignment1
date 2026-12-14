@@ -1,3 +1,4 @@
+import { Search } from 'lucide-react';
 import type { CaseStatus } from '@/shared/api/contracts';
 import { humanize } from '@/shared/lib/format';
 
@@ -13,14 +14,16 @@ interface Props {
 export function CaseFiltersBar({ search, status, onSearchChange, onStatusChange }: Props) {
   return (
     <div className="toolbar">
-      <input
-        type="search"
-        className="toolbar__search"
-        placeholder="Search cases…"
-        aria-label="Search cases"
-        value={search}
-        onChange={(e) => onSearchChange(e.target.value)}
-      />
+      <label className="search">
+        <Search size={15} aria-hidden />
+        <input
+          type="search"
+          placeholder="Search by title or description"
+          aria-label="Search cases"
+          value={search}
+          onChange={(e) => onSearchChange(e.target.value)}
+        />
+      </label>
       <div className="segmented" role="group" aria-label="Filter by status">
         <button type="button" aria-pressed={!status} onClick={() => onStatusChange(undefined)}>
           All

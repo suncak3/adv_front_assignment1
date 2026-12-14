@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { selectToasts, toastDismissed, type Toast } from '../model/notificationsSlice';
-import { kindIcon } from '../ui/kindIcon';
+import { X } from 'lucide-react';
+import { KindIcon } from '../ui/KindIcon';
 
 function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }) {
   const dismissRef = useRef(onDismiss);
@@ -12,10 +13,10 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }
   }, []);
   return (
     <div className={`toast toast--${toast.kind}`} role="status">
-      <span aria-hidden>{kindIcon[toast.kind]}</span>
-      <span>{toast.message}</span>
+      <KindIcon kind={toast.kind} />
+      <span className="toast__text">{toast.message}</span>
       <button type="button" className="icon-btn" aria-label="Dismiss" onClick={onDismiss}>
-        ×
+        <X size={15} />
       </button>
     </div>
   );

@@ -22,6 +22,8 @@ function tooltipStyle(theme: ChartTheme) {
       borderRadius: 8,
       color: theme.text,
       fontSize: 12,
+      fontFamily: 'Onest Variable, sans-serif',
+      boxShadow: '0 8px 24px rgb(0 0 0 / 0.12)',
     },
     labelStyle: { color: theme.text, fontWeight: 600 },
     itemStyle: { color: theme.text },
@@ -42,11 +44,11 @@ export function HorizontalBars({ data, theme, valueLabel, format = String }: HBa
     <ResponsiveContainer width="100%" height={HEIGHT}>
       <BarChart data={data} layout="vertical" margin={{ top: 4, right: 40, bottom: 4, left: 8 }} barCategoryGap="28%">
         <CartesianGrid horizontal={false} stroke={theme.grid} />
-        <XAxis type="number" allowDecimals={false} tick={{ fill: theme.axis, fontSize: 12 }} axisLine={false} tickLine={false} />
-        <YAxis type="category" dataKey="label" width={110} tick={{ fill: theme.axis, fontSize: 12 }} axisLine={false} tickLine={false} />
+        <XAxis type="number" allowDecimals={false} tick={{ fill: theme.axis, fontSize: 11, fontFamily: 'JetBrains Mono Variable, monospace' }} axisLine={false} tickLine={false} />
+        <YAxis type="category" dataKey="label" width={110} tick={{ fill: theme.axis, fontSize: 11, fontFamily: 'JetBrains Mono Variable, monospace' }} axisLine={false} tickLine={false} />
         <Tooltip {...tooltipStyle(theme)} formatter={(v: number) => [format(v), valueLabel]} />
         <Bar dataKey="value" name={valueLabel} fill={theme.series1} radius={[0, 4, 4, 0]} maxBarSize={22}>
-          <LabelList dataKey="value" position="right" formatter={format} fill={theme.text} fontSize={12} />
+          <LabelList dataKey="value" position="right" formatter={format} fill={theme.text} fontSize={11} fontFamily="JetBrains Mono Variable, monospace" />
         </Bar>
       </BarChart>
     </ResponsiveContainer>
@@ -63,12 +65,12 @@ export function ConfidenceTrend({ data, theme }: TrendProps) {
     <ResponsiveContainer width="100%" height={HEIGHT}>
       <LineChart data={data} margin={{ top: 12, right: 16, bottom: 4, left: 0 }}>
         <CartesianGrid vertical={false} stroke={theme.grid} />
-        <XAxis dataKey="label" tick={{ fill: theme.axis, fontSize: 12 }} axisLine={false} tickLine={false} />
+        <XAxis dataKey="label" tick={{ fill: theme.axis, fontSize: 11, fontFamily: 'JetBrains Mono Variable, monospace' }} axisLine={false} tickLine={false} />
         <YAxis
           domain={[0, 1]}
           ticks={[0, 0.25, 0.5, 0.75, 1]}
           tickFormatter={(v: number) => `${v * 100}%`}
-          tick={{ fill: theme.axis, fontSize: 12 }}
+          tick={{ fill: theme.axis, fontSize: 11, fontFamily: 'JetBrains Mono Variable, monospace' }}
           axisLine={false}
           tickLine={false}
           width={44}

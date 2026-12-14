@@ -16,7 +16,7 @@ export function CaseTable({ cases, compact = false }: { cases: CaseDto[]; compac
             {!compact && <th>Category</th>}
             {!compact && <th className="num">Evidence</th>}
             <th className="num">Last confidence</th>
-            {!compact && <th>Updated</th>}
+            {!compact && <th className="num">Updated</th>}
           </tr>
         </thead>
         <tbody>
@@ -26,7 +26,9 @@ export function CaseTable({ cases, compact = false }: { cases: CaseDto[]; compac
                 <Link to={`/cases/${c.id}`} className="table__link">
                   {c.title}
                 </Link>
-                {!compact && <div className="muted small">Lead: {c.leadInvestigator}</div>}
+                <div className="table__sub">
+                  <span className="mono">{c.id}</span> · {c.leadInvestigator}
+                </div>
               </td>
               <td>
                 <Badge tone={statusTone[c.status]}>{humanize(c.status)}</Badge>
@@ -37,7 +39,7 @@ export function CaseTable({ cases, compact = false }: { cases: CaseDto[]; compac
               {!compact && <td>{humanize(c.category)}</td>}
               {!compact && <td className="num">{c.evidenceCount}</td>}
               <td className="num">{formatPercent(c.lastConfidence)}</td>
-              {!compact && <td className="muted">{formatRelative(c.updatedAt)}</td>}
+              {!compact && <td className="num muted">{formatRelative(c.updatedAt)}</td>}
             </tr>
           ))}
         </tbody>

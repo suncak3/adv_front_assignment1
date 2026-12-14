@@ -16,7 +16,7 @@ export function RecentCasesWidget({ limit = 5 }: { limit?: number }) {
   }, [list.status, dispatch]);
 
   return (
-    <Card title="Active cases" actions={<Link to="/cases">View all →</Link>} padded={false}>
+    <Card title="Active cases" actions={<Link to="/cases">All cases</Link>} padded={false}>
       <AsyncView status={list.status} error={list.error} isEmpty={cases.length === 0} onRetry={() => dispatch(fetchCases())}>
         <CaseTable compact cases={cases.filter((c) => c.status !== 'closed').slice(0, limit)} />
       </AsyncView>

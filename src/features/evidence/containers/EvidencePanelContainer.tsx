@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Plus } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import type { EvidenceStance } from '@/shared/api/contracts';
 import { humanize } from '@/shared/lib/format';
@@ -40,7 +41,7 @@ export function EvidencePanelContainer({ caseId, highlightedId, readOnly }: Prop
 
   return (
     <Card
-      title={`Evidence (${items.length})`}
+      title={`Exhibits · ${items.length}`}
       actions={
         !readOnly && (
           <Button
@@ -50,7 +51,7 @@ export function EvidencePanelContainer({ caseId, highlightedId, readOnly }: Prop
               setAdding(true);
             }}
           >
-            + Attach
+            <Plus size={14} /> Attach
           </Button>
         )
       }

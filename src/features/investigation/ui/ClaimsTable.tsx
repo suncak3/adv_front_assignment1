@@ -4,7 +4,6 @@ import { Badge, ConfidenceMeter, type BadgeTone } from '@/shared/ui';
 import { CitationChip } from './CitationChip';
 
 const verdictTone: Record<ClaimVerdict, BadgeTone> = { supported: 'success', contested: 'warning', insufficient: 'neutral' };
-const verdictIcon: Record<ClaimVerdict, string> = { supported: '✓', contested: '⚠', insufficient: '?' };
 
 interface Props {
   claims: ClaimDto[];
@@ -20,17 +19,20 @@ export function ClaimsTable({ claims, onCitationClick }: Props) {
             <th>Claim</th>
             <th>Verdict</th>
             <th>Confidence</th>
-            <th>Supporting</th>
-            <th>Contradicting</th>
+            <th>For</th>
+            <th>Against</th>
           </tr>
         </thead>
         <tbody>
           {claims.map((c) => (
             <tr key={c.id}>
-              <td>{c.statement}</td>
+              <td>
+                <div className="claim-topic">{c.topic}</div>
+                <div className="claim-statement">{c.statement.replace(`${c.topic}: `, '')}</div>
+              </td>
               <td>
                 <Badge tone={verdictTone[c.verdict]}>
-                  {verdictIcon[c.verdict]} {humanize(c.verdict)}
+                  {humanize(c.verdict)}
                 </Badge>
               </td>
               <td style={{ minWidth: 140 }}>
@@ -45,7 +47,7 @@ export function ClaimsTable({ claims, onCitationClick }: Props) {
               </td>
               <td>
                 <div className="citations">
-                  {c.contradicting.length === 0 && <span className="muted">-</span>}
+                  {c.contradicting.length === 0 && <span className="muted">—</span>}
                   {c.contradicting.map((r) => (
                     <CitationChip key={r.id} id={r.id} title={r.title} onClick={onCitationClick} />
                   ))}

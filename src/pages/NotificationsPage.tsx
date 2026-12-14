@@ -6,7 +6,7 @@ export default function NotificationsPage() {
   useDocumentTitle('Notifications');
   return (
     <>
-      <PageHeader title="Notifications" />
+      <PageHeader eyebrow="Account · Inbox" title="Notifications" />
       <NotificationsPageContainer />
     </>
   );

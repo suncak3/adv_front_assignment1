@@ -41,7 +41,9 @@ export function RunsOverviewContainer() {
                         {r.caseTitle}
                       </Link>
                     </td>
-                    <td className="muted">{formatDateTime(r.createdAt)}</td>
+                    <td className="num muted" style={{ textAlign: 'left' }}>
+                      {formatDateTime(r.createdAt)}
+                    </td>
                     <td>
                       <RunStatusBadge status={r.status} />
                     </td>
@@ -58,7 +60,7 @@ export function RunsOverviewContainer() {
         <ol className="roster">
           {AGENTS.map((a, i) => (
             <li key={a.role}>
-              <span className="roster__index">{i + 1}</span>
+              <span className="roster__index">{String(i + 1).padStart(2, '0')}</span>
               <div>
                 <strong>{a.name}</strong>
                 <p className="muted small">{a.responsibility}</p>

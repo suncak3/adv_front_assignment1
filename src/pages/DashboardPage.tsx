@@ -8,21 +8,22 @@ import { useDocumentTitle } from '@/shared/hooks';
 import { PageHeader } from '@/shared/ui';
 
 export default function DashboardPage() {
-  useDocumentTitle('Dashboard');
+  useDocumentTitle('Overview');
   const user = useAppSelector(selectCurrentUser);
   const activeRuns = useAppSelector(selectActiveRunCount);
 
   return (
     <>
       <PageHeader
-        title={`Good to see you, ${user?.fullName.split(' ')[0] ?? ''}`}
+        eyebrow={`Overview · ${user?.organization ?? ''}`}
+        title="Investigations at a glance"
         subtitle={
           activeRuns > 0 ? (
             <>
-              {activeRuns} investigation run(s) in progress - <Link to="/runs">follow the agents</Link>
+              {activeRuns} agent run{activeRuns > 1 ? 's are' : ' is'} in progress. <Link to="/runs">Follow the agents</Link>
             </>
           ) : (
-            'Overview of investigations and multi-agent reasoning quality'
+            'Caseload, evidence base and how well the agents’ conclusions are supported.'
           )
         }
       />

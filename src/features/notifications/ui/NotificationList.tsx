@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import type { NotificationDto } from '@/shared/api/contracts';
 import { cx } from '@/shared/lib/cx';
 import { formatRelative } from '@/shared/lib/format';
-import { kindIcon } from './kindIcon';
+import { KindIcon } from './KindIcon';
 
 
 interface Props {
@@ -17,13 +17,11 @@ export function NotificationList({ items, onOpen, compact }: Props) {
       {items.map((n) => {
         const body = (
           <>
-            <span className={`notification__icon notification__icon--${n.kind}`} aria-label={n.kind}>
-              {kindIcon[n.kind]}
-            </span>
+            <KindIcon kind={n.kind} className={`notification__icon notification__icon--${n.kind}`} />
             <span className="notification__text">
               <strong>{n.title}</strong>
               <span className="muted small">{n.message}</span>
-              <span className="muted small">{formatRelative(n.createdAt)}</span>
+              <span className="notification__time">{formatRelative(n.createdAt)}</span>
             </span>
             {!n.read && <span className="notification__dot" aria-label="unread" />}
           </>

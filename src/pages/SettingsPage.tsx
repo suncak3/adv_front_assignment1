@@ -6,7 +6,7 @@ export default function SettingsPage() {
   useDocumentTitle('Settings');
   return (
     <>
-      <PageHeader title="Settings" subtitle="Preferences are stored locally in this browser" />
+      <PageHeader eyebrow="Account · Preferences" title="Settings" subtitle="Preferences are stored locally in this browser" />
       <SettingsContainer />
     </>
   );

@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react';
 import type { EvidenceDto } from '@/shared/api/contracts';
 import { cx } from '@/shared/lib/cx';
 import { formatDate, humanize } from '@/shared/lib/format';
-import { Badge, ConfidenceMeter } from '@/shared/ui';
-import { stanceIcon, stanceTone } from './evidenceMeta';
+import { ConfidenceMeter } from '@/shared/ui';
+import { stanceMark } from './evidenceMeta';
 
 interface Props {
   items: EvidenceDto[];
@@ -11,6 +11,7 @@ interface Props {
   onRemove?: (item: EvidenceDto) => void;
 }
 
+/** Evidence rendered as case exhibits: tag, title, quoted excerpt, provenance and reliability. */
 export function EvidenceList({ items, highlightedId, onRemove }: Props) {
   const highlightedRef = useRef<HTMLLIElement>(null);
   useEffect(() => {
@@ -27,17 +28,17 @@ export function EvidenceList({ items, highlightedId, onRemove }: Props) {
           className={cx('evidence-item', e.id === highlightedId && 'evidence-item--highlighted')}
         >
           <div className="evidence-item__head">
+            <span className="exhibit-tag">{e.id}</span>
             <span className="evidence-item__title">{e.title}</span>
-            <span className="muted small mono">{e.id}</span>
           </div>
-          <p className="evidence-item__excerpt">“{e.excerpt}”</p>
+          <p className="evidence-item__excerpt">{e.excerpt}</p>
           <div className="evidence-item__meta">
-            <Badge tone={stanceTone[e.stance]}>
-              {stanceIcon[e.stance]} {humanize(e.stance)}
-            </Badge>
-            <Badge>{humanize(e.type)}</Badge>
-            <span className="small muted">Topic: {e.topic}</span>
-            <span className="small muted">
+            <span className={`stance stance--${e.stance}`}>
+              <span aria-hidden>{stanceMark[e.stance]}</span> {humanize(e.stance)}
+            </span>
+            <span>{humanize(e.type)}</span>
+            <span>{e.topic}</span>
+            <span>
               {e.source} · {formatDate(e.collectedAt)}
             </span>
           </div>

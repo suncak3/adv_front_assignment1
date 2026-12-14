@@ -28,12 +28,12 @@ export default function CaseWorkspacePage() {
   return (
     <>
       <PageHeader
-        title={title ?? 'Case'}
-        subtitle={
+        eyebrow={
           <>
             <Link to="/cases">Cases</Link> / {caseId}
           </>
         }
+        title={title ?? 'Case'}
       />
       <div className="workspace">
         <div className="workspace__main">

@@ -44,7 +44,7 @@ export function InvestigationPanelContainer({ caseId, onCitationClick, canRun = 
 
   return (
     <Card
-      title="Multi-agent investigation"
+      title="Agent investigation"
       actions={
         <StartRunControls
           disabled={!canRun || anyActive}
@@ -57,7 +57,7 @@ export function InvestigationPanelContainer({ caseId, onCitationClick, canRun = 
       }
     >
       {stale && !anyActive && (
-        <p className="callout callout--warning">Evidence changed since the last run - re-run the agents to update the conclusion.</p>
+        <p className="callout callout--warning">Evidence changed after the last run. Run the agents again to update the conclusion.</p>
       )}
       {startState.status === 'failed' && <p className="callout callout--error">{startState.error}</p>}
 
@@ -74,10 +74,10 @@ export function InvestigationPanelContainer({ caseId, onCitationClick, canRun = 
             <div className="investigation__main">
               <div className="run-header">
                 <RunStatusBadge status={run.status} />
-                <span className="muted small">{run.model}</span>
+                <span className="run-header__model">{run.model}</span>
                 {run.overallConfidence != null && (
                   <div className="run-header__confidence">
-                    <span className="small">Overall confidence</span>
+                    <span className="eyebrow">Overall confidence</span>
                     <ConfidenceMeter value={run.overallConfidence} />
                   </div>
                 )}
