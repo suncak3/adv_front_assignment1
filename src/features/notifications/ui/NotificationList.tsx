@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import type { NotificationDto, NotificationKind } from '@/shared/api/contracts';
+import type { NotificationDto } from '@/shared/api/contracts';
 import { cx } from '@/shared/lib/cx';
 import { formatRelative } from '@/shared/lib/format';
+import { kindIcon } from './kindIcon';
 
-export const kindIcon: Record<NotificationKind, string> = { info: 'ℹ', success: '✓', warning: '⚠', error: '✕' };
 
 interface Props {
   items: NotificationDto[];

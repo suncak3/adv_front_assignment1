@@ -47,7 +47,9 @@ export function useAsync<T>(factory: () => Promise<T>, deps: readonly unknown[])
   useEffect(() => {
     void run();
     return () => {
-      requestId.current++; // invalidate in-flight request on unmount / deps change
+      // invalidate the in-flight request on unmount / deps change (the ref is a counter, not a DOM node)
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+      requestId.current++;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);

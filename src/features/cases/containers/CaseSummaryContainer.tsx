@@ -33,7 +33,3 @@ export function CaseSummaryContainer({ caseId }: { caseId: string }) {
   );
 }
 
-/** Lightweight hook for other compositions (page titles, breadcrumbs). */
-export function useCaseTitle(caseId: string): string | undefined {
-  return useAppSelector((s) => selectCaseById(s, caseId))?.title;
-}
