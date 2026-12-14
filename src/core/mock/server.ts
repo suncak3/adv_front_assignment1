@@ -7,6 +7,7 @@ import type {
   CreateEvidenceRequest,
   EvidenceType,
   LoginRequest,
+  NotificationDto,
   StartRunRequest,
   UpdateCaseRequest,
   UpdateProfileRequest,
@@ -256,6 +257,15 @@ export class MockServer {
     this.on('GET', '/notifications', () =>
       ok([...db.state.notifications].sort((a, b) => b.createdAt.localeCompare(a.createdAt))),
     );
+    this.on('POST', '/notifications', ({ body }) => {
+      const n = body as NotificationDto;
+      if (!n?.id || !n.title) return fail(422, 'Notification id and title are required');
+      db.write((s) => {
+        s.notifications.push(n);
+        s.notifications = s.notifications.slice(-100); // keep the inbox bounded
+      });
+      return ok(n, 201);
+    });
     this.on('PATCH', '/notifications/:id/read', ({ params }) =>
       ok(
         db.write((s) => {

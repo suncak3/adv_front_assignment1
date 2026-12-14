@@ -3,6 +3,7 @@ export { createNotificationsApi, type NotificationsApi } from './api/notificatio
 export {
   notificationsReducer,
   notificationPushed,
+  pushNotification,
   toastShown,
   fetchNotifications,
   type NotificationsDeps,

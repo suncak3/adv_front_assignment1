@@ -97,6 +97,20 @@ const slice = createSlice({
 });
 
 export const { notificationPushed, toastShown, toastDismissed } = slice.actions;
+
+/**
+ * Public input of the feature: shows the notification immediately (optimistic)
+ * and persists it on the server so it survives reloads.
+ */
+export const pushNotification = createThunk(
+  'notifications/push',
+  async (input: Pick<NotificationDto, 'kind' | 'title' | 'message' | 'link'>, { extra, dispatch }) => {
+    const action = dispatch(notificationPushed(input));
+    await extra.notificationsApi.create(action.payload).catch(() => null); // stays local if offline
+    return action.payload;
+  },
+);
+
 export const notificationsReducer = slice.reducer;
 
 type WithNotifications = { notifications: NotificationsState };
