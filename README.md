@@ -11,6 +11,10 @@ The application is the frontend for the research topic *"Development of a multi-
 | Dashboard & analytics | Agent pipeline, claims and citations |
 | --- | --- |
 | ![Dashboard](docs/images/dashboard.jpg) | ![Pipeline](docs/images/agent-pipeline-claims.jpg) |
+| **Sign in** | **Agent runs** |
+| ![Sign in](docs/images/login.jpg) | ![Agent runs](docs/images/agent-runs.jpg) |
+| **Settings (dark theme)** | |
+| ![Settings, dark theme](docs/images/settings-dark.jpg) | |
 
 ---
 
