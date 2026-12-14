@@ -4,7 +4,7 @@ import { login } from '@/features/auth';
 import { createCase, fetchCase } from '@/features/cases';
 import { addEvidence, removeEvidence } from '@/features/evidence';
 import { fetchRun, fetchRuns, isRunActive, runMarkedStale, selectRunById, startRun } from '@/features/investigation';
-import { fetchNotifications, notificationPushed, toastShown } from '@/features/notifications';
+import { fetchNotifications, pushNotification, toastShown } from '@/features/notifications';
 import { networkChanged, preferencesChanged, preferencesRestored } from '@/features/settings';
 import type { AppServices } from './services';
 import type { AppDispatch, RootState } from './store';
@@ -33,7 +33,7 @@ export function registerListeners(startListening: StartListening): void {
         : `Investigation of "${run.caseTitle}" failed: ${run.steps.find((s) => s.status === 'failed')?.output ?? 'unknown error'}`;
       if (prefs.notifyOnRunFinished) {
         api.dispatch(
-          notificationPushed({
+          pushNotification({
             kind: ok ? 'success' : 'error',
             title: ok ? 'Investigation completed' : 'Investigation failed',
             message,
@@ -59,7 +59,7 @@ export function registerListeners(startListening: StartListening): void {
         const prefs = api.getState().settings.preferences;
         if (prefs.notifyOnEvidenceChange) {
           api.dispatch(
-            notificationPushed({
+            pushNotification({
               kind: 'info',
               title: 'Evidence attached',
               message: `"${action.payload.title}" was added to the case.`,
@@ -74,7 +74,8 @@ export function registerListeners(startListening: StartListening): void {
 
   startListening({
     actionCreator: startRun.fulfilled,
-    effect: (_, api) => {
+    effect: (action, api) => {
+      api.dispatch(fetchCase(action.meta.arg.caseId)); // server moves an open case to "in progress"
       if (api.getState().settings.preferences.showToasts)
         api.dispatch(toastShown({ kind: 'info', message: 'Agents started - planner is decomposing the hypothesis…' }));
       api.dispatch(fetchRuns(undefined));

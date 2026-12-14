@@ -14,7 +14,7 @@ interface Props {
 export function ClaimsTable({ claims, onCitationClick }: Props) {
   return (
     <div className="table-wrap">
-      <table className="table">
+      <table className="table claims-table">
         <thead>
           <tr>
             <th>Claim</th>
