@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Bell } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { useClickOutside } from '@/shared/hooks';
@@ -36,7 +37,8 @@ export function NotificationBell() {
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
       >
-        🔔{unread > 0 && <span className="bell__count">{unread > 9 ? '9+' : unread}</span>}
+        <Bell size={17} strokeWidth={1.75} />
+        {unread > 0 && <span className="bell__count">{unread > 9 ? '9+' : unread}</span>}
       </button>
       {open && (
         <div className="dropdown__menu dropdown__menu--wide">

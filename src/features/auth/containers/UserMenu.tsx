@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
+import { ChevronDown, LogOut, Settings, UserRound } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { useClickOutside } from '@/shared/hooks';
@@ -23,21 +24,23 @@ export function UserMenu() {
       <button type="button" className="user-chip" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
         <span className="avatar">{initials}</span>
         <span className="user-chip__name">{user.fullName}</span>
+        <ChevronDown size={14} className="muted" />
       </button>
       {open && (
         <div className="dropdown__menu" role="menu">
           <div className="dropdown__header">
             <strong>{user.fullName}</strong>
-            <span className="muted">{user.title}</span>
+            <span className="muted small">{user.title}</span>
+            <span className="eyebrow">{user.role}</span>
           </div>
           <Link role="menuitem" to="/profile" className="dropdown__item" onClick={close}>
-            Profile
+            <UserRound size={15} /> Profile
           </Link>
           <Link role="menuitem" to="/settings" className="dropdown__item" onClick={close}>
-            Settings
+            <Settings size={15} /> Settings
           </Link>
           <button role="menuitem" type="button" className="dropdown__item" onClick={() => dispatch(logout())}>
-            Sign out
+            <LogOut size={15} /> Sign out
           </button>
         </div>
       )}
