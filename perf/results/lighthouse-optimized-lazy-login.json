@@ -1,0 +1,37 @@
+{
+  "label": "optimized",
+  "date": "2026-12-21T13:34:43.499Z",
+  "runs": 3,
+  "median": {
+    "login": {
+      "score": 96,
+      "fcpMs": 753.7,
+      "lcpMs": 2613.5,
+      "tbtMs": 92,
+      "speedIndexMs": 1060.7,
+      "cls": 0,
+      "scriptKB": 139.5,
+      "scriptRequests": 8,
+      "totalKB": 224.4,
+      "unusedJsKB": 54.1,
+      "bootupMs": 261.3,
+      "mainThreadMs": 894.4,
+      "domSize": 58
+    },
+    "explorer": {
+      "score": 85,
+      "fcpMs": 752.8,
+      "lcpMs": 2790.5,
+      "tbtMs": 180,
+      "speedIndexMs": 1371.5,
+      "cls": 0.182,
+      "scriptKB": 148.8,
+      "scriptRequests": 12,
+      "totalKB": 233.7,
+      "unusedJsKB": 48.1,
+      "bootupMs": 594.5,
+      "mainThreadMs": 1401.1,
+      "domSize": 562
+    }
+  }
+}

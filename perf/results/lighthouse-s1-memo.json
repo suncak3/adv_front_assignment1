@@ -1,0 +1,37 @@
+{
+  "label": "s1-memo",
+  "date": "2026-12-21T13:33:01.707Z",
+  "runs": 3,
+  "median": {
+    "login": {
+      "score": 97,
+      "fcpMs": 754.5,
+      "lcpMs": 754.5,
+      "tbtMs": 206,
+      "speedIndexMs": 787.9,
+      "cls": 0.022,
+      "scriptKB": 258,
+      "scriptRequests": 1,
+      "totalKB": 342.9,
+      "unusedJsKB": 178.7,
+      "bootupMs": 262.8,
+      "mainThreadMs": 1002.2,
+      "domSize": 58
+    },
+    "explorer": {
+      "score": 65,
+      "fcpMs": 753.6,
+      "lcpMs": 2899.8,
+      "tbtMs": 6658,
+      "speedIndexMs": 2045,
+      "cls": 0,
+      "scriptKB": 258,
+      "scriptRequests": 1,
+      "totalKB": 342.9,
+      "unusedJsKB": 165.1,
+      "bootupMs": 2625.4,
+      "mainThreadMs": 12295.3,
+      "domSize": 115153
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "label": "s2-virtual",
+  "date": "2026-12-21T13:33:52.370Z",
+  "runs": 3,
+  "median": {
+    "login": {
+      "score": 97,
+      "fcpMs": 753.8,
+      "lcpMs": 753.8,
+      "tbtMs": 183,
+      "speedIndexMs": 753.8,
+      "cls": 0.022,
+      "scriptKB": 263.9,
+      "scriptRequests": 1,
+      "totalKB": 348.8,
+      "unusedJsKB": 184.3,
+      "bootupMs": 254,
+      "mainThreadMs": 949.3,
+      "domSize": 58
+    },
+    "explorer": {
+      "score": 90,
+      "fcpMs": 753.1,
+      "lcpMs": 2900.6,
+      "tbtMs": 266.2,
+      "speedIndexMs": 1399.1,
+      "cls": 0,
+      "scriptKB": 263.9,
+      "scriptRequests": 1,
+      "totalKB": 348.8,
+      "unusedJsKB": 167.4,
+      "bootupMs": 557.8,
+      "mainThreadMs": 1403.4,
+      "domSize": 562
+    }
+  }
+}

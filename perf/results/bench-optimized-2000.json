@@ -1,0 +1,484 @@
+{
+  "label": "optimized",
+  "date": "2026-12-21T13:31:18.206Z",
+  "config": {
+    "size": 2000,
+    "cpuThrottling": 1,
+    "runs": 3,
+    "query": "invoice"
+  },
+  "median": {
+    "load": {
+      "tableInDomMs": 1456.7,
+      "tablePaintedMs": 1475.6,
+      "mountRenderMs": 17.7,
+      "mountWallMs": 18.3,
+      "longTaskMs": 0,
+      "tbtMs": 0,
+      "worstLongTaskMs": 0,
+      "rowsInDom": 18,
+      "rowRenders": 18,
+      "jsHeapMB": 6.6,
+      "domNodes": 1091
+    },
+    "typing": {
+      "interactions": 2,
+      "worstInteractionMs": 16,
+      "meanInteractionMs": 16,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "tbtMs": 0,
+      "commits": 18,
+      "commitTotalMs": 18.2,
+      "commitMaxMs": 4.2,
+      "renders": {
+        "EvidenceExplorerContainer": 14,
+        "ExplorerToolbar": 7,
+        "ExplorerSummaryBar": 7,
+        "EvidenceGridRow": 1
+      },
+      "matchingRows": "0"
+    },
+    "clearSearch": {
+      "interactions": 1,
+      "worstInteractionMs": 16,
+      "meanInteractionMs": 16,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "tbtMs": 0,
+      "commits": 3,
+      "commitTotalMs": 5.7,
+      "commitMaxMs": 3.5,
+      "renders": {
+        "EvidenceExplorerContainer": 2,
+        "ExplorerToolbar": 1,
+        "ExplorerSummaryBar": 1,
+        "EvidenceGridRow": 18
+      }
+    },
+    "selectRow": {
+      "interactions": 1,
+      "worstInteractionMs": 24,
+      "meanInteractionMs": 24,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "tbtMs": 0,
+      "commits": 1,
+      "commitTotalMs": 1.4,
+      "commitMaxMs": 1.4,
+      "renders": {
+        "EvidenceExplorerContainer": 1,
+        "EvidenceGridRow": 1,
+        "EvidenceDetails": 1
+      }
+    },
+    "toggleFlag": {
+      "interactions": 1,
+      "worstInteractionMs": 16,
+      "meanInteractionMs": 16,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "tbtMs": 0,
+      "commits": 1,
+      "commitTotalMs": 0.9,
+      "commitMaxMs": 0.9,
+      "renders": {
+        "EvidenceExplorerContainer": 1,
+        "EvidenceGridRow": 1
+      }
+    },
+    "sort": {
+      "interactions": 1,
+      "worstInteractionMs": 40,
+      "meanInteractionMs": 40,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "tbtMs": 0,
+      "commits": 1,
+      "commitTotalMs": 3.7,
+      "commitMaxMs": 3.7,
+      "renders": {
+        "EvidenceExplorerContainer": 1,
+        "EvidenceGridHeader": 1,
+        "EvidenceGridRow": 17
+      }
+    },
+    "scroll": {
+      "avgFrameMs": 10.1,
+      "p95FrameMs": 15,
+      "jankyFrames": 0,
+      "longTaskMs": 0
+    },
+    "insights": {
+      "interactions": 1,
+      "worstInteractionMs": 24,
+      "meanInteractionMs": 24,
+      "longTasks": 1,
+      "longTaskMs": 125,
+      "tbtMs": 75,
+      "commits": 24,
+      "commitTotalMs": 143.4,
+      "commitMaxMs": 52.8,
+      "renders": {
+        "EvidenceExplorerContainer": 1,
+        "InsightsPanel": 1
+      }
+    }
+  },
+  "runs": [
+    {
+      "load": {
+        "tableInDomMs": 1456.699999988079,
+        "tablePaintedMs": 1475.5999999642372,
+        "mountRenderMs": 14.600000023841858,
+        "mountWallMs": 15.200000047683716,
+        "longTaskMs": 0,
+        "tbtMs": 0,
+        "worstLongTaskMs": 0,
+        "rowsInDom": 18,
+        "rowRenders": 18,
+        "jsHeapMB": 6.617408752441406,
+        "domNodes": 1091
+      },
+      "typing": {
+        "interactions": 6,
+        "worstInteractionMs": 24,
+        "meanInteractionMs": 17.333333333333332,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "tbtMs": 0,
+        "commits": 18,
+        "commitTotalMs": 25.799999952316284,
+        "commitMaxMs": 6.100000083446503,
+        "renders": {
+          "EvidenceExplorerContainer": 14,
+          "ExplorerToolbar": 7,
+          "ExplorerSummaryBar": 7,
+          "EvidenceGridRow": 1
+        },
+        "matchingRows": "0"
+      },
+      "clearSearch": {
+        "interactions": 0,
+        "worstInteractionMs": 0,
+        "meanInteractionMs": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "tbtMs": 0,
+        "commits": 3,
+        "commitTotalMs": 4.499999940395355,
+        "commitMaxMs": 2.600000023841858,
+        "renders": {
+          "EvidenceExplorerContainer": 2,
+          "ExplorerToolbar": 1,
+          "ExplorerSummaryBar": 1,
+          "EvidenceGridRow": 18
+        }
+      },
+      "selectRow": {
+        "interactions": 1,
+        "worstInteractionMs": 24,
+        "meanInteractionMs": 24,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "tbtMs": 0,
+        "commits": 1,
+        "commitTotalMs": 1.4000000357627869,
+        "commitMaxMs": 1.4000000357627869,
+        "renders": {
+          "EvidenceExplorerContainer": 1,
+          "EvidenceGridRow": 1,
+          "EvidenceDetails": 1
+        }
+      },
+      "toggleFlag": {
+        "interactions": 1,
+        "worstInteractionMs": 24,
+        "meanInteractionMs": 24,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "tbtMs": 0,
+        "commits": 1,
+        "commitTotalMs": 0.9999999403953552,
+        "commitMaxMs": 0.9999999403953552,
+        "renders": {
+          "EvidenceExplorerContainer": 1,
+          "EvidenceGridRow": 1
+        }
+      },
+      "sort": {
+        "interactions": 1,
+        "worstInteractionMs": 40,
+        "meanInteractionMs": 40,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "tbtMs": 0,
+        "commits": 1,
+        "commitTotalMs": 4.199999988079071,
+        "commitMaxMs": 4.199999988079071,
+        "renders": {
+          "EvidenceExplorerContainer": 1,
+          "EvidenceGridHeader": 1,
+          "EvidenceGridRow": 17
+        }
+      },
+      "scroll": {
+        "avgFrameMs": 10.735833333432675,
+        "p95FrameMs": 17.100000023841858,
+        "jankyFrames": 0,
+        "longTaskMs": 0
+      },
+      "insights": {
+        "interactions": 1,
+        "worstInteractionMs": 24,
+        "meanInteractionMs": 24,
+        "longTasks": 1,
+        "longTaskMs": 117,
+        "tbtMs": 67,
+        "commits": 24,
+        "commitTotalMs": 145.60000032186508,
+        "commitMaxMs": 52.800000071525574,
+        "renders": {
+          "EvidenceExplorerContainer": 1,
+          "InsightsPanel": 1
+        }
+      }
+    },
+    {
+      "load": {
+        "tableInDomMs": 1522.800000011921,
+        "tablePaintedMs": 1549.5,
+        "mountRenderMs": 19.20000010728836,
+        "mountWallMs": 19.600000023841858,
+        "longTaskMs": 0,
+        "tbtMs": 0,
+        "worstLongTaskMs": 0,
+        "rowsInDom": 18,
+        "rowRenders": 18,
+        "jsHeapMB": 6.6206512451171875,
+        "domNodes": 1091
+      },
+      "typing": {
+        "interactions": 2,
+        "worstInteractionMs": 16,
+        "meanInteractionMs": 16,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "tbtMs": 0,
+        "commits": 18,
+        "commitTotalMs": 18.19999986886978,
+        "commitMaxMs": 4.199999988079071,
+        "renders": {
+          "EvidenceExplorerContainer": 14,
+          "ExplorerToolbar": 7,
+          "ExplorerSummaryBar": 7,
+          "EvidenceGridRow": 1
+        },
+        "matchingRows": "0"
+      },
+      "clearSearch": {
+        "interactions": 1,
+        "worstInteractionMs": 16,
+        "meanInteractionMs": 16,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "tbtMs": 0,
+        "commits": 3,
+        "commitTotalMs": 5.699999988079071,
+        "commitMaxMs": 3.5,
+        "renders": {
+          "EvidenceExplorerContainer": 2,
+          "ExplorerToolbar": 1,
+          "ExplorerSummaryBar": 1,
+          "EvidenceGridRow": 18
+        }
+      },
+      "selectRow": {
+        "interactions": 1,
+        "worstInteractionMs": 24,
+        "meanInteractionMs": 24,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "tbtMs": 0,
+        "commits": 1,
+        "commitTotalMs": 1.4000000357627869,
+        "commitMaxMs": 1.4000000357627869,
+        "renders": {
+          "EvidenceExplorerContainer": 1,
+          "EvidenceGridRow": 1,
+          "EvidenceDetails": 1
+        }
+      },
+      "toggleFlag": {
+        "interactions": 1,
+        "worstInteractionMs": 16,
+        "meanInteractionMs": 16,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "tbtMs": 0,
+        "commits": 1,
+        "commitTotalMs": 0.4999999403953552,
+        "commitMaxMs": 0.4999999403953552,
+        "renders": {
+          "EvidenceExplorerContainer": 1,
+          "EvidenceGridRow": 1
+        }
+      },
+      "sort": {
+        "interactions": 1,
+        "worstInteractionMs": 40,
+        "meanInteractionMs": 40,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "tbtMs": 0,
+        "commits": 1,
+        "commitTotalMs": 3.700000047683716,
+        "commitMaxMs": 3.700000047683716,
+        "renders": {
+          "EvidenceExplorerContainer": 1,
+          "EvidenceGridHeader": 1,
+          "EvidenceGridRow": 17
+        }
+      },
+      "scroll": {
+        "avgFrameMs": 10.136666666467985,
+        "p95FrameMs": 15,
+        "jankyFrames": 0,
+        "longTaskMs": 0
+      },
+      "insights": {
+        "interactions": 1,
+        "worstInteractionMs": 24,
+        "meanInteractionMs": 24,
+        "longTasks": 1,
+        "longTaskMs": 130,
+        "tbtMs": 80,
+        "commits": 24,
+        "commitTotalMs": 139.29999989271164,
+        "commitMaxMs": 51.40000003576279,
+        "renders": {
+          "EvidenceExplorerContainer": 1,
+          "InsightsPanel": 1
+        }
+      }
+    },
+    {
+      "load": {
+        "tableInDomMs": 1319.800000011921,
+        "tablePaintedMs": 1336,
+        "mountRenderMs": 17.700000047683716,
+        "mountWallMs": 18.30000001192093,
+        "longTaskMs": 0,
+        "tbtMs": 0,
+        "worstLongTaskMs": 0,
+        "rowsInDom": 18,
+        "rowRenders": 18,
+        "jsHeapMB": 6.622291564941406,
+        "domNodes": 1091
+      },
+      "typing": {
+        "interactions": 2,
+        "worstInteractionMs": 16,
+        "meanInteractionMs": 16,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "tbtMs": 0,
+        "commits": 18,
+        "commitTotalMs": 15.499999821186066,
+        "commitMaxMs": 3.400000035762787,
+        "renders": {
+          "EvidenceExplorerContainer": 14,
+          "ExplorerToolbar": 7,
+          "ExplorerSummaryBar": 7,
+          "EvidenceGridRow": 1
+        },
+        "matchingRows": "0"
+      },
+      "clearSearch": {
+        "interactions": 4,
+        "worstInteractionMs": 16,
+        "meanInteractionMs": 16,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "tbtMs": 0,
+        "commits": 3,
+        "commitTotalMs": 5.900000095367432,
+        "commitMaxMs": 4.000000059604645,
+        "renders": {
+          "EvidenceExplorerContainer": 2,
+          "ExplorerToolbar": 1,
+          "ExplorerSummaryBar": 1,
+          "EvidenceGridRow": 18
+        }
+      },
+      "selectRow": {
+        "interactions": 1,
+        "worstInteractionMs": 16,
+        "meanInteractionMs": 16,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "tbtMs": 0,
+        "commits": 1,
+        "commitTotalMs": 1,
+        "commitMaxMs": 1,
+        "renders": {
+          "EvidenceExplorerContainer": 1,
+          "EvidenceGridRow": 1,
+          "EvidenceDetails": 1
+        }
+      },
+      "toggleFlag": {
+        "interactions": 0,
+        "worstInteractionMs": 0,
+        "meanInteractionMs": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "tbtMs": 0,
+        "commits": 1,
+        "commitTotalMs": 0.9000000357627869,
+        "commitMaxMs": 0.9000000357627869,
+        "renders": {
+          "EvidenceExplorerContainer": 1,
+          "EvidenceGridRow": 1
+        }
+      },
+      "sort": {
+        "interactions": 1,
+        "worstInteractionMs": 40,
+        "meanInteractionMs": 40,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "tbtMs": 0,
+        "commits": 1,
+        "commitTotalMs": 3.600000023841858,
+        "commitMaxMs": 3.600000023841858,
+        "renders": {
+          "EvidenceExplorerContainer": 1,
+          "EvidenceGridHeader": 1,
+          "EvidenceGridRow": 17
+        }
+      },
+      "scroll": {
+        "avgFrameMs": 9.594166666269302,
+        "p95FrameMs": 12.399999976158142,
+        "jankyFrames": 0,
+        "longTaskMs": 0
+      },
+      "insights": {
+        "interactions": 1,
+        "worstInteractionMs": 24,
+        "meanInteractionMs": 24,
+        "longTasks": 1,
+        "longTaskMs": 125,
+        "tbtMs": 75,
+        "commits": 24,
+        "commitTotalMs": 143.3999997973442,
+        "commitMaxMs": 55.500000059604645,
+        "renders": {
+          "EvidenceExplorerContainer": 1,
+          "InsightsPanel": 1
+        }
+      }
+    }
+  ]
+}

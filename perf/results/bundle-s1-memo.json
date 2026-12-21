@@ -1,0 +1,32 @@
+{
+  "label": "s1-memo",
+  "jsChunks": 1,
+  "initialJsChunks": 1,
+  "initialJsRawKB": 867,
+  "initialJsGzipKB": 257.8,
+  "totalJsRawKB": 867,
+  "totalJsGzipKB": 257.8,
+  "largestChunk": {
+    "file": "index-DjX0Pqdu.js",
+    "kind": "js",
+    "initial": true,
+    "rawKB": 867,
+    "gzipKB": 257.8
+  },
+  "chunks": [
+    {
+      "file": "index-DjX0Pqdu.js",
+      "kind": "js",
+      "initial": true,
+      "rawKB": 867,
+      "gzipKB": 257.8
+    },
+    {
+      "file": "index-JX-ir5q-.css",
+      "kind": "css",
+      "initial": false,
+      "rawKB": 40.8,
+      "gzipKB": 10.9
+    }
+  ]
+}

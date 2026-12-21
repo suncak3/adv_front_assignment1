@@ -1,0 +1,32 @@
+{
+  "label": "s2-virtual",
+  "jsChunks": 1,
+  "initialJsChunks": 1,
+  "initialJsRawKB": 884.1,
+  "initialJsGzipKB": 263.7,
+  "totalJsRawKB": 884.1,
+  "totalJsGzipKB": 263.7,
+  "largestChunk": {
+    "file": "index-wVLpOxRp.js",
+    "kind": "js",
+    "initial": true,
+    "rawKB": 884.1,
+    "gzipKB": 263.7
+  },
+  "chunks": [
+    {
+      "file": "index-wVLpOxRp.js",
+      "kind": "js",
+      "initial": true,
+      "rawKB": 884.1,
+      "gzipKB": 263.7
+    },
+    {
+      "file": "index-JX-ir5q-.css",
+      "kind": "css",
+      "initial": false,
+      "rawKB": 40.8,
+      "gzipKB": 10.9
+    }
+  ]
+}

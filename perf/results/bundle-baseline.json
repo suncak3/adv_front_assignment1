@@ -1,0 +1,32 @@
+{
+  "label": "baseline",
+  "jsChunks": 1,
+  "initialJsChunks": 1,
+  "initialJsRawKB": 866.7,
+  "initialJsGzipKB": 257.5,
+  "totalJsRawKB": 866.7,
+  "totalJsGzipKB": 257.5,
+  "largestChunk": {
+    "file": "index-Bly7Kbh2.js",
+    "kind": "js",
+    "initial": true,
+    "rawKB": 866.7,
+    "gzipKB": 257.5
+  },
+  "chunks": [
+    {
+      "file": "index-Bly7Kbh2.js",
+      "kind": "js",
+      "initial": true,
+      "rawKB": 866.7,
+      "gzipKB": 257.5
+    },
+    {
+      "file": "index-JX-ir5q-.css",
+      "kind": "css",
+      "initial": false,
+      "rawKB": 40.8,
+      "gzipKB": 10.9
+    }
+  ]
+}

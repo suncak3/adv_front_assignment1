@@ -1,0 +1,207 @@
+{
+  "label": "optimized",
+  "jsChunks": 26,
+  "initialJsChunks": 4,
+  "initialJsRawKB": 419.1,
+  "initialJsGzipKB": 136.6,
+  "totalJsRawKB": 889.4,
+  "totalJsGzipKB": 275.2,
+  "largestChunk": {
+    "file": "BarChart-De2-eto0.js",
+    "kind": "js",
+    "initial": false,
+    "rawKB": 387.4,
+    "gzipKB": 106.2
+  },
+  "chunks": [
+    {
+      "file": "BarChart-De2-eto0.js",
+      "kind": "js",
+      "initial": false,
+      "rawKB": 387.4,
+      "gzipKB": 106.2
+    },
+    {
+      "file": "vendor-react-C8s4Z6lj.js",
+      "kind": "js",
+      "initial": true,
+      "rawKB": 218.5,
+      "gzipKB": 67.7
+    },
+    {
+      "file": "vendor-router-cj_HHkcp.js",
+      "kind": "js",
+      "initial": true,
+      "rawKB": 91.8,
+      "gzipKB": 31
+    },
+    {
+      "file": "index-BjhvRPR4.js",
+      "kind": "js",
+      "initial": true,
+      "rawKB": 68.4,
+      "gzipKB": 22.6
+    },
+    {
+      "file": "index-CU8pfBeu.css",
+      "kind": "css",
+      "initial": false,
+      "rawKB": 40.8,
+      "gzipKB": 10.9
+    },
+    {
+      "file": "vendor-state-D2S3gBu4.js",
+      "kind": "js",
+      "initial": true,
+      "rawKB": 40.4,
+      "gzipKB": 15.3
+    },
+    {
+      "file": "ExplorerPage-Dg8swdNh.js",
+      "kind": "js",
+      "initial": false,
+      "rawKB": 29.4,
+      "gzipKB": 10.3
+    },
+    {
+      "file": "DashboardPage-CQ2IhPYt.js",
+      "kind": "js",
+      "initial": false,
+      "rawKB": 18,
+      "gzipKB": 6.9
+    },
+    {
+      "file": "CaseWorkspacePage-Zk99sELg.js",
+      "kind": "js",
+      "initial": false,
+      "rawKB": 13.9,
+      "gzipKB": 4.6
+    },
+    {
+      "file": "CasesPage-DHceHGOR.js",
+      "kind": "js",
+      "initial": false,
+      "rawKB": 4.1,
+      "gzipKB": 1.8
+    },
+    {
+      "file": "SettingsPage-D9380dE_.js",
+      "kind": "js",
+      "initial": false,
+      "rawKB": 3.3,
+      "gzipKB": 1.3
+    },
+    {
+      "file": "InsightsPanel-CpQAaWAh.js",
+      "kind": "js",
+      "initial": false,
+      "rawKB": 2.5,
+      "gzipKB": 1.2
+    },
+    {
+      "file": "RunsPage-DA1ljxko.js",
+      "kind": "js",
+      "initial": false,
+      "rawKB": 2.1,
+      "gzipKB": 0.9
+    },
+    {
+      "file": "ProfilePage-DbkWiQ7h.js",
+      "kind": "js",
+      "initial": false,
+      "rawKB": 1.9,
+      "gzipKB": 0.9
+    },
+    {
+      "file": "CaseTable-X-RokZOG.js",
+      "kind": "js",
+      "initial": false,
+      "rawKB": 1.4,
+      "gzipKB": 0.5
+    },
+    {
+      "file": "NotificationsPage-Dmh8HHTN.js",
+      "kind": "js",
+      "initial": false,
+      "rawKB": 1.1,
+      "gzipKB": 0.7
+    },
+    {
+      "file": "useAsync-COo0tbUZ.js",
+      "kind": "js",
+      "initial": false,
+      "rawKB": 1,
+      "gzipKB": 0.5
+    },
+    {
+      "file": "Modal-DOIqHIh7.js",
+      "kind": "js",
+      "initial": false,
+      "rawKB": 0.8,
+      "gzipKB": 0.5
+    },
+    {
+      "file": "ConfidenceMeter-BeyLQmrh.js",
+      "kind": "js",
+      "initial": false,
+      "rawKB": 0.6,
+      "gzipKB": 0.3
+    },
+    {
+      "file": "AsyncView-DHVjbsGy.js",
+      "kind": "js",
+      "initial": false,
+      "rawKB": 0.5,
+      "gzipKB": 0.3
+    },
+    {
+      "file": "Card-3TEZL7fA.js",
+      "kind": "js",
+      "initial": false,
+      "rawKB": 0.5,
+      "gzipKB": 0.3
+    },
+    {
+      "file": "RunStatusBadge-BlX6QQf2.js",
+      "kind": "js",
+      "initial": false,
+      "rawKB": 0.5,
+      "gzipKB": 0.3
+    },
+    {
+      "file": "PageHeader-DvH4FpUN.js",
+      "kind": "js",
+      "initial": false,
+      "rawKB": 0.4,
+      "gzipKB": 0.2
+    },
+    {
+      "file": "NotFoundPage-aLTeDB47.js",
+      "kind": "js",
+      "initial": false,
+      "rawKB": 0.3,
+      "gzipKB": 0.3
+    },
+    {
+      "file": "search-Cg8MY_i4.js",
+      "kind": "js",
+      "initial": false,
+      "rawKB": 0.3,
+      "gzipKB": 0.3
+    },
+    {
+      "file": "Badge-BL0LCrzX.js",
+      "kind": "js",
+      "initial": false,
+      "rawKB": 0.2,
+      "gzipKB": 0.2
+    },
+    {
+      "file": "caseTones-BvfqwTfd.js",
+      "kind": "js",
+      "initial": false,
+      "rawKB": 0.1,
+      "gzipKB": 0.1
+    }
+  ]
+}
