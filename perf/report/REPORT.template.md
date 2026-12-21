@@ -46,6 +46,8 @@ All three tools named in the assignment were used: interactively to explore, and
 
 All measurements were taken on one machine in one session (AMD Ryzen 7 4800H, 16 GB RAM, Windows 11, Chrome 159, Node 20), with the builds served by a gzip-enabled static server. The interaction benchmark runs 5 times per version at 5,000 rows and 3 times at 2,000 and 10,000 rows; Lighthouse runs 3 times per page. **Medians** are reported. The mock API adds a simulated latency of 270–630 ms per request, which is included in "table painted" but in no other metric.
 
+During the evaluation the benchmark itself had to be corrected: it treated the page as idle when no long task occurred, but `useDeferredValue` renders in 5 ms slices that never form a long task, so in S1 a background render spilled into the next scenario. The idle check now also waits until React's render counters stop changing (commit `ce4de13`). Baseline (5,000 rows) and S1 were re-measured with the corrected script. The other runs were not repeated, because the error cannot affect them: the baseline renders synchronously (no slices at all), and the S2 and optimised grids render about 20 rows, which finishes within one slice.
+
 ## 3. Initial performance analysis
 
 ### 3.1 Initial indicators
@@ -63,7 +65,7 @@ All measurements were taken on one machine in one session (AMD Ryzen 7 4800H, 16
 | Lighthouse TBT on `/explorer` | {{lb.explorer.tbtMs}} ms |
 | Initial JavaScript (gzip), chunks | {{bb.initialJsGzipKB|1}} KB in {{bb.jsChunks}} chunk |
 
-Google treats an INP above 500 ms as *poor*. Every interaction with the grid stayed above one second, and clearing the search froze the page for {{b5.clearSearch.worstInteractionMs}} ms.
+Google treats an INP above 500 ms as *poor*. Every interaction with the grid took more than a second; clearing the search froze the page for {{b5.clearSearch.worstInteractionMs}} ms and sorting for {{b5.sort.worstInteractionMs}} ms.
 
 ### 3.2 Unnecessary rendering (React Profiler)
 
@@ -147,9 +149,9 @@ React, the router and Redux are emitted as separate vendor chunks (`build.rollup
 
 ### 5.2 Bundle analysis: what the treemap revealed
 
-![Bundle treemaps](images/treemaps.png)
+<table><tr><td><img src="images/treemap-baseline.png" alt="Bundle treemap, baseline"></td><td><img src="images/treemap-optimized.png" alt="Bundle treemap, optimised"></td></tr></table>
 
-*Figure 2 — Bundle treemap before (left: one chunk with everything, recharts in the middle) and after (right: vendor chunks, recharts only in the lazy chart chunk).*
+*Figure 2 — Bundle treemap before (left: one chunk with everything; recharts, lodash and d3 in the middle) and after (right: vendor chunks, recharts only in the chunk shared by the dashboard and the lazy chart panel).*
 
 The first build with lazy routes still showed the whole explorer, including `react-window`, inside the **entry** chunk. The cause: the app shell imports the explorer's public `index.ts` to register its API in the DI container. Rollup has to keep any module whose top-level code calls a function, and `memo(...)` and `lazy(...)` are such calls. Marking them `/* @__PURE__ */` let the feature tree-shake into its own `ExplorerPage` chunk and reduced the entry chunk from 30.8 to 22.2 KB gzip.
 
@@ -184,7 +186,7 @@ The first build with lazy routes still showed the whole explorer, including `rea
 | JavaScript before first render (gzip), KB | {{bb.initialJsGzipKB|1}} | {{bo.initialJsGzipKB|1}} | {{pct bb.initialJsGzipKB bo.initialJsGzipKB}} |
 | Unused JS on `/login`, KB | {{lb.login.unusedJsKB|1}} | {{lo.login.unusedJsKB|1}} | {{pct lb.login.unusedJsKB lo.login.unusedJsKB}} |
 
-Improvement = (baseline − optimised) / baseline. Event Timing reports durations in 8 ms steps, so 16 ms is the lowest value it can show for a key press that also paints a frame.
+Improvement = (baseline − optimised) / baseline. Event Timing reports durations in 8 ms steps and the benchmark records only events of 16 ms or more, so 16 ms means "within one frame" and 0 means that no event reached 16 ms.
 
 ### 6.2 Contribution of each technique
 
@@ -214,7 +216,7 @@ The baseline grows linearly with the number of rows. The optimised version stays
 ### 6.4 Which techniques had the greatest impact
 
 1. **Virtualisation** had the largest single effect. It is the only technique that removed the browser-side cost (style, layout, paint of {{b5.load.domNodes}} nodes), which dominated the initial render and scrolling: TBT while loading fell from {{s1.load.tbtMs}} ms (S1) to {{s2.load.tbtMs}} ms (S2), and Lighthouse TBT on `/explorer` from {{ls1.explorer.tbtMs}} ms to {{ls2.explorer.tbtMs}} ms.
-2. **Memoisation together with stable callbacks and the efficient pipeline** had the largest effect on *interactions*. In S1 the worst typing latency fell by {{pct b5.typing.worstInteractionMs s1.typing.worstInteractionMs}}, and selection, flagging and sorting became 20–40× faster, before a single DOM node was removed. Memoisation is also what keeps the virtual list cheap: without it, every visible row would re-render on each scroll step and selection.
+2. **Memoisation together with stable callbacks and the efficient pipeline** had the largest effect on *interactions*. In S1 the worst typing latency fell by {{pct b5.typing.worstInteractionMs s1.typing.worstInteractionMs}}, and selecting and flagging a row became 6–8 times faster ({{b5.selectRow.worstInteractionMs}} → {{s1.selectRow.worstInteractionMs}} ms and {{b5.toggleFlag.worstInteractionMs}} → {{s1.toggleFlag.worstInteractionMs}} ms), before a single DOM node was removed. Sorting is the exception that shows the limit of memoisation: React's work fell from {{b5.sort.commitTotalMs|0}} to {{s1.sort.commitTotalMs|0}} ms, yet the latency stayed at {{s1.sort.worstInteractionMs}} ms, because the browser still had to move and lay out 5,000 DOM rows. Memoisation is also what keeps the virtual list cheap: without it, every visible row would re-render on each scroll step and selection.
 3. **Lazy loading and chunking** did not change the explorer's runtime. It roughly halved the JavaScript needed to start the application ({{bb.initialJsGzipKB|1}} → {{bo.initialJsGzipKB|1}} KB gzip) and removed {{pct lb.login.unusedJsKB lo.login.unusedJsKB}} of the unused JavaScript on the sign-in page. With a fast CPU and a cached bundle its effect is small; it matters for first visits on slow networks.
 
 ## 7. Trade-offs
@@ -227,14 +229,12 @@ The baseline grows linearly with the number of rows. The optimised version stays
 
 ## 8. Conclusion
 
-The profiling showed three separate problems in the baseline: React re-rendered all 5,000 rows on every state change, derived data was recomputed in an inefficient way on every render, and the browser had to lay out and paint 174,000 DOM nodes. A fourth problem was loading: a single bundle carried code that most screens never use. Memoisation (`useMemo`, `React.memo`, `useCallback`, `useDeferredValue`) fixed the first two, virtualisation the third, and route- and component-level lazy loading the fourth. Together they made every interaction respond within one or two frames ({{o5.typing.worstInteractionMs}}–{{o5.sort.worstInteractionMs}} ms instead of {{b5.toggleFlag.worstInteractionMs}}–{{b5.clearSearch.worstInteractionMs}} ms), made the explorer independent of the dataset size, and raised the Lighthouse score of `/explorer` from {{lb.explorer.score}} to {{lo.explorer.score}}. The measurements also caught two regressions that the optimisations themselves had introduced or exposed. This confirms the main lesson of the assignment: an optimisation is only finished when it has been measured.
+The profiling showed three separate problems in the baseline: React re-rendered all 5,000 rows on every state change, derived data was recomputed in an inefficient way on every render, and the browser had to lay out and paint 174,000 DOM nodes. A fourth problem was loading: a single bundle carried code that most screens never use. Memoisation (`useMemo`, `React.memo`, `useCallback`, `useDeferredValue`) fixed the first two, virtualisation the third, and route- and component-level lazy loading the fourth. Together they made every interaction respond within one or two frames ({{o5.typing.worstInteractionMs}}–{{o5.sort.worstInteractionMs}} ms instead of {{b5.toggleFlag.worstInteractionMs}}–{{b5.sort.worstInteractionMs}} ms), made the explorer independent of the dataset size, and raised the Lighthouse score of `/explorer` from {{lb.explorer.score}} to {{lo.explorer.score}}. The measurements also caught two regressions that the optimisations themselves had introduced or exposed. This confirms the main lesson of the assignment: an optimisation is only finished when it has been measured.
 
 ---
 
-## Appendix A — Profiling screenshots
+**Profiling screenshots** (React DevTools Profiler, Chrome Performance panel, Lighthouse reports, the baseline UI) are collected in [`SCREENSHOTS.md`](SCREENSHOTS.md); the full Lighthouse reports are in `perf/reports/`.
 
-{{screenshots}}
-
-## Appendix B — Reproducing the results
+## Appendix — Reproducing the results
 
 `perf/README.md` lists the commands. In short: build each version (`vite build` and `vite build --mode profiling`), run `perf/bench.mjs`, `perf/lighthouse.mjs` and `perf/bundle.mjs` on each build, and run `perf/compare.mjs` to generate the full tables (`perf/results/SUMMARY.md`). Raw results of every run are in `perf/results/*.json`, and the median Lighthouse reports are in `perf/reports/`.

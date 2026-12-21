@@ -1,17 +1,20 @@
 /**
- * Builds docs/assignment2/REPORT.md (and REPORT.pdf with --pdf) from REPORT.template.md.
+ * Builds the Assignment 2 documents from perf/results/*.json:
+ *   docs/assignment2/REPORT.md       technical report (from REPORT.template.md)
+ *   docs/assignment2/SCREENSHOTS.md  profiling screenshots with captions
+ * and, with --pdf, REPORT.pdf and SCREENSHOTS.pdf next to them.
  *
  *   node perf/report/build-report.mjs [--pdf]
  *
- * Every number in the report is a {{token}} resolved from perf/results/*.json, so the text
- * can never drift from the measurements:
+ * Every number in the report is a {{token}} resolved from the measurements, so the text
+ * can never drift from them:
  *   {{b5.load.domNodes}}        bench median: b|s1|s2|o + size (2, 5, 10 thousand rows; s1/s2 are 5k)
  *   {{lb.explorer.tbtMs}}       lighthouse median: lb, ls1, ls2, lo, llazy (all routes lazy)
  *   {{bo.initialJsGzipKB|1}}    bundle: bb, bs1, bs2, bo; "|1" = one decimal
  *   {{pct A B}}                 improvement of B over A in percent, (A - B) / A
  *   {{diff A B|1}}              B - A
  */
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -42,7 +45,6 @@ const sources = {
 function value(path) {
   const [src, ...keys] = path.split('.');
   let v = sources[src];
-  if (v === undefined) throw new Error(`unknown source in {{${path}}}`);
   for (const k of keys) v = v?.[k];
   // a component that never rendered has no counter: 0 renders
   if (v === undefined && path.includes('.renders.')) return 0;
@@ -64,65 +66,103 @@ function resolveToken(raw) {
   return fmt(value(parts[0]), digits ?? 0);
 }
 
-const CAPTIONS = {
-  'devtools-profiler-baseline': 'React DevTools Profiler, baseline: one keystroke in the search box - a single commit re-renders every EvidenceGridRow.',
-  'devtools-profiler-optimized': 'React DevTools Profiler, optimised: the same keystroke - only the toolbar renders urgently; the deferred commit renders the visible rows.',
-  'devtools-performance-baseline': 'Chrome DevTools Performance panel, baseline: one keystroke produces a long task dominated by rendering, style and layout of the full grid.',
-  'devtools-performance-optimized': 'Chrome DevTools Performance panel, optimised: the same keystroke fits within a frame.',
-  'lighthouse-baseline-explorer': 'Lighthouse, /explorer, baseline.',
-  'lighthouse-optimized-explorer': 'Lighthouse, /explorer, optimised.',
-  'explorer-baseline': 'Baseline explorer: identical UI, every one of the 5,000 rows is in the DOM.',
-};
-
-function screenshots() {
-  const dir = `${OUT}/images`;
-  const files = existsSync(dir) ? readdirSync(dir).map((f) => f.replace(/\.png$/, '')) : [];
-  const shown = Object.keys(CAPTIONS).filter((k) => files.includes(k));
-  return shown
-    .map((k, i) => `![${CAPTIONS[k]}](images/${k}.png)\n\n*Figure A${i + 1} — ${CAPTIONS[k]}*`)
-    .join('\n\n');
+/** "{{pct …}}", "{{diff …}}" or "{{<source>.<path>[|digits]}}"; anything else (JSX `{{ a, b }}` in code) stays as is. */
+function fill(text) {
+  return text.replace(/\{\{([^{}]+)\}\}/g, (whole, raw) => {
+    const t = raw.trim();
+    const isToken = /^(pct|diff) /.test(t) || (/^[a-z]+\d*\.[\w.]+(\|\d)?$/.test(t) && t.split('.')[0] in sources);
+    return isToken ? resolveToken(t) : whole;
+  });
 }
 
-const template = readFileSync('perf/report/REPORT.template.md', 'utf8');
-const md = template.replace('{{screenshots}}', screenshots()).replace(/\{\{([^}]+)\}\}/g, (_, t) => resolveToken(t));
-writeFileSync(`${OUT}/REPORT.md`, md);
-console.log(`saved ${OUT}/REPORT.md (${md.split(/\s+/).length} words)`);
+/* ---------- report ---------- */
+const report = fill(readFileSync('perf/report/REPORT.template.md', 'utf8'));
+writeFileSync(`${OUT}/REPORT.md`, report);
+console.log(`saved ${OUT}/REPORT.md (${report.split(/\s+/).length} words)`);
 
+/* ---------- screenshots ---------- */
+const SHOTS = [
+  ['React DevTools Profiler', [
+    ['devtools-profiler-baseline', 'Baseline: typing in the search box. Each keystroke is one commit in which the container and every one of the 5,000 EvidenceGridRow components render.'],
+    ['devtools-profiler-optimized', 'Optimised: the same keystrokes. Commits are short, and only the rows in the viewport render; memoised components are skipped (grey).'],
+  ]],
+  ['Chrome DevTools — Performance panel', [
+    ['devtools-performance-baseline', 'Baseline: one keystroke produces a long task (red) dominated by React rendering and by style recalculation and layout of the full grid.'],
+    ['devtools-performance-optimized', 'Optimised: the same keystroke is handled within a frame; there is no long task.'],
+  ]],
+  ['Lighthouse (mobile preset)', [
+    ['lighthouse-baseline-explorer', `Baseline, /explorer: score {{lb.explorer.score}}, TBT {{lb.explorer.tbtMs}} ms.`],
+    ['lighthouse-optimized-explorer', `Optimised, /explorer: score {{lo.explorer.score}}, TBT {{lo.explorer.tbtMs}} ms, CLS {{lo.explorer.cls|2}}.`],
+    ['lighthouse-baseline-login', `Baseline, /login: score {{lb.login.score}}; the single bundle carries {{lb.login.unusedJsKB}} KB of JavaScript the page does not use.`],
+    ['lighthouse-optimized-login', `Optimised, /login: score {{lo.login.score}}, {{lo.login.unusedJsKB}} KB of unused JavaScript.`],
+  ]],
+  ['Bundle analysis (rollup-plugin-visualizer)', [
+    ['treemap-baseline', 'Baseline: one {{bb.initialJsGzipKB|1}} KB (gzip) chunk with the whole application, recharts, d3 and lodash included.'],
+    ['treemap-optimized', 'Optimised: vendor chunks, an entry chunk with the app shell only, and one chunk per route; recharts sits in the chunk shared by the dashboard and the lazy insight charts.'],
+  ]],
+  ['The explorer, before and after', [
+    ['explorer-baseline', 'Baseline: the same UI, with every one of the 5,000 rows in the DOM ({{b5.load.domNodes}} nodes).'],
+    ['explorer', 'Optimised: virtualised grid, about {{o5.load.rowsInDom}} rows in the DOM ({{o5.load.domNodes}} nodes).'],
+  ]],
+];
+
+let n = 0;
+let shots = '# Assignment 2 — Performance profiling screenshots\n\nCompanion to [REPORT.md](REPORT.md). Baseline = branch `a2-baseline`, optimised = `main`; dataset of 5,000 evidence items.\n';
+const missing = [];
+for (const [section, items] of SHOTS) {
+  const present = items.filter(([file]) => existsSync(`${OUT}/images/${file}.png`));
+  missing.push(...items.filter((i) => !present.includes(i)).map(([f]) => f));
+  if (!present.length) continue;
+  shots += `\n## ${section}\n`;
+  for (const [file, caption] of present) shots += `\n![${file}](images/${file}.png)\n\n*Figure S${++n} — ${fill(caption)}*\n`;
+}
+writeFileSync(`${OUT}/SCREENSHOTS.md`, shots);
+console.log(`saved ${OUT}/SCREENSHOTS.md (${n} figures${missing.length ? `; missing: ${missing.join(', ')}` : ''})`);
+
+/* ---------- PDF ---------- */
 if (process.argv.includes('--pdf')) {
   const { marked } = await import('marked');
   const { launchChrome } = await import('../lib/common.mjs');
-  const body = marked.parse(md);
-  const html = `<!doctype html><html><head><meta charset="utf-8"><base href="${pathToFileURL(resolve(OUT)).href}/">
-<style>
-  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
-  body { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 10pt; line-height: 1.45; color: #14181f; }
-  h1 { font-size: 17pt; margin: 0 0 6pt; line-height: 1.2; }
-  h2 { font-size: 13pt; margin: 14pt 0 5pt; border-bottom: 1px solid #dde1e6; padding-bottom: 2pt; break-after: avoid; }
-  h3 { font-size: 11pt; margin: 10pt 0 4pt; break-after: avoid; }
-  p, li { margin: 0 0 5pt; } ul, ol { padding-left: 16pt; margin: 0 0 6pt; }
-  table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt; font-size: 8.6pt; break-inside: avoid; }
-  th, td { border-bottom: 1px solid #dde1e6; padding: 2.5pt 5pt; text-align: left; vertical-align: top; }
+  const css = `
+  @page { size: A4; margin: 13mm 14mm 14mm 14mm; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 9.4pt; line-height: 1.4; color: #14181f; }
+  h1 { font-size: 15pt; margin: 0 0 5pt; line-height: 1.2; }
+  h2 { font-size: 12pt; margin: 11pt 0 4pt; border-bottom: 1px solid #dde1e6; padding-bottom: 2pt; break-after: avoid; }
+  h3 { font-size: 10.2pt; margin: 8pt 0 3pt; break-after: avoid; }
+  p, li { margin: 0 0 4pt; } ul, ol { padding-left: 15pt; margin: 0 0 5pt; }
+  table { border-collapse: collapse; width: 100%; margin: 3pt 0 6pt; font-size: 8pt; break-inside: avoid; }
+  th, td { border-bottom: 1px solid #dde1e6; padding: 1.8pt 4pt; text-align: left; vertical-align: top; }
   th { background: #f1f3f5; font-weight: 600; }
   td:not(:first-child), th:not(:first-child) { text-align: right; }
-  code { font-family: Consolas, monospace; font-size: 8.6pt; background: #f1f3f5; padding: 0 2pt; border-radius: 2pt; }
-  pre { background: #f6f8fa; border: 1px solid #e4e7eb; padding: 6pt 8pt; font-size: 8pt; line-height: 1.35; white-space: pre-wrap; break-inside: avoid; }
+  td:has(img) { text-align: center; border: 0; padding: 0 3pt; width: 50%; }
+  code { font-family: Consolas, monospace; font-size: 8pt; background: #f1f3f5; padding: 0 2pt; border-radius: 2pt; }
+  pre { background: #f6f8fa; border: 1px solid #e4e7eb; padding: 5pt 7pt; font-size: 7.6pt; line-height: 1.3; white-space: pre-wrap; break-inside: avoid; margin: 3pt 0 6pt; }
   pre code { background: none; padding: 0; }
-  img { max-width: 100%; display: block; margin: 6pt auto 2pt; border: 1px solid #dde1e6; break-inside: avoid; }
-  em { color: #5b6470; } p:has(> img) { break-inside: avoid; }
-  hr { border: 0; border-top: 1px solid #dde1e6; margin: 8pt 0; }
-</style></head><body>${body}</body></html>`;
-  writeFileSync(`${OUT}/.report.html`, html);
+  img { max-width: 100%; display: block; margin: 4pt auto 2pt; border: 1px solid #dde1e6; break-inside: avoid; }
+  p:has(> img) { break-inside: avoid; margin: 0; }
+  em { color: #5b6470; }
+  hr { border: 0; border-top: 1px solid #dde1e6; margin: 6pt 0; }`;
   const browser = await launchChrome();
-  const page = await browser.newPage();
-  await page.goto(pathToFileURL(resolve(`${OUT}/.report.html`)).href, { waitUntil: 'load' });
-  await page.pdf({
-    path: `${OUT}/REPORT.pdf`,
-    format: 'A4',
-    printBackground: true,
-    displayHeaderFooter: true,
-    headerTemplate: '<span></span>',
-    footerTemplate: '<div style="font-size:8px;color:#8a929d;width:100%;text-align:center"><span class="pageNumber"></span> / <span class="totalPages"></span></div>',
-  });
+  for (const [name, md, extra] of [
+    ['REPORT', report, 'img[alt="Evidence explorer"] { width: 82%; }'],
+    ['SCREENSHOTS', shots, 'img { max-height: 118mm; width: auto; } h2 { break-before: auto; }'],
+  ]) {
+    const html = `<!doctype html><html><head><meta charset="utf-8"><base href="${pathToFileURL(resolve(OUT)).href}/"><style>${css}${extra}</style></head><body>${marked.parse(md)}</body></html>`;
+    const file = resolve(`perf/.tmp/${name}.html`);
+    writeFileSync(file, html);
+    const page = await browser.newPage();
+    await page.goto(pathToFileURL(file).href, { waitUntil: 'load' });
+    await page.pdf({
+      path: `${OUT}/${name}.pdf`,
+      format: 'A4',
+      printBackground: true,
+      displayHeaderFooter: true,
+      headerTemplate: '<span></span>',
+      footerTemplate: '<div style="font-size:7px;color:#8a929d;width:100%;text-align:center"><span class="pageNumber"></span> / <span class="totalPages"></span></div>',
+    });
+    await page.close();
+    const pages = (readFileSync(`${OUT}/${name}.pdf`, 'latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length;
+    console.log(`saved ${OUT}/${name}.pdf (${pages} pages)`);
+  }
   await browser.close();
-  console.log(`saved ${OUT}/REPORT.pdf`);
 }
