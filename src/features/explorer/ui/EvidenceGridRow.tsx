@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { memo, type CSSProperties } from 'react';
 import { Star } from 'lucide-react';
 import { formatDate, humanize } from '@/shared/lib/format';
 import { countRender } from '@/shared/perf';
@@ -11,12 +11,17 @@ interface Props {
   row: ExplorerRow;
   selected: boolean;
   flagged: boolean;
-  onSelect: () => void;
-  onToggleFlag: () => void;
+  /** stable callbacks that receive the row id, so they can be shared by every row */
+  onSelect: (id: string) => void;
+  onToggleFlag: (id: string) => void;
   style?: CSSProperties;
 }
 
-export function EvidenceGridRow({ row, selected, flagged, onSelect, onToggleFlag, style }: Props) {
+/**
+ * One grid row. Memoised: it re-renders only when its own row object, selection or flag
+ * state changes - not when the user types, sorts or selects another row.
+ */
+export const EvidenceGridRow = memo(function EvidenceGridRow({ row, selected, flagged, onSelect, onToggleFlag, style }: Props) {
   countRender('EvidenceGridRow');
   return (
     <div
@@ -25,7 +30,7 @@ export function EvidenceGridRow({ row, selected, flagged, onSelect, onToggleFlag
       className={`egrid__row${selected ? ' egrid__row--selected' : ''}`}
       style={style}
       data-row-id={row.id}
-      onClick={onSelect}
+      onClick={() => onSelect(row.id)}
     >
       <div role="gridcell" className="egrid__cell egrid__cell--flag">
         <button
@@ -35,7 +40,7 @@ export function EvidenceGridRow({ row, selected, flagged, onSelect, onToggleFlag
           aria-label={flagged ? `Unflag ${row.title}` : `Flag ${row.title}`}
           onClick={(e) => {
             e.stopPropagation();
-            onToggleFlag();
+            onToggleFlag(row.id);
           }}
         >
           <Star size={14} strokeWidth={1.75} fill={flagged ? 'currentColor' : 'none'} />
@@ -68,4 +73,4 @@ export function EvidenceGridRow({ row, selected, flagged, onSelect, onToggleFlag
       </div>
     </div>
   );
-}
+});

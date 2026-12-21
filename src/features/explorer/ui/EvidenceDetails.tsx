@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { formatDateTime, humanize } from '@/shared/lib/format';
 import { countRender } from '@/shared/perf';
@@ -5,7 +6,15 @@ import { Badge, ConfidenceMeter } from '@/shared/ui';
 import type { ExplorerRow } from '../model/types';
 
 /** Side panel with the full record of the selected evidence item. */
-export function EvidenceDetails({ row, flagged, onToggleFlag }: { row: ExplorerRow | null; flagged: boolean; onToggleFlag: (id: string) => void }) {
+export const EvidenceDetails = memo(function EvidenceDetails({
+  row,
+  flagged,
+  onToggleFlag,
+}: {
+  row: ExplorerRow | null;
+  flagged: boolean;
+  onToggleFlag: (id: string) => void;
+}) {
   countRender('EvidenceDetails');
   if (!row) {
     return (
@@ -50,4 +59,4 @@ export function EvidenceDetails({ row, flagged, onToggleFlag }: { row: ExplorerR
       </div>
     </aside>
   );
-}
+});

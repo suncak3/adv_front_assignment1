@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { ArrowDown, ArrowUp } from 'lucide-react';
 import { countRender } from '@/shared/perf';
 import type { SortKey, SortState } from '../model/types';
@@ -13,7 +14,7 @@ const COLUMNS: Array<{ key: SortKey | null; label: string; num?: boolean }> = [
   { key: 'collectedAt', label: 'Collected', num: true },
 ];
 
-export function EvidenceGridHeader({ sort, onSort }: { sort: SortState; onSort: (key: SortKey) => void }) {
+export const EvidenceGridHeader = memo(function EvidenceGridHeader({ sort, onSort }: { sort: SortState; onSort: (key: SortKey) => void }) {
   countRender('EvidenceGridHeader');
   return (
     <div role="row" className="egrid__row egrid__row--head">
@@ -42,4 +43,4 @@ export function EvidenceGridHeader({ sort, onSort }: { sort: SortState; onSort: 
       })}
     </div>
   );
-}
+});

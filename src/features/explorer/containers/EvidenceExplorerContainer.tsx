@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { BarChart3 } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { useInject } from '@/core/di';
@@ -13,6 +13,8 @@ import { EvidenceGrid } from '../ui/EvidenceGrid';
 import { ExplorerSummaryBar } from '../ui/ExplorerSummaryBar';
 import { ExplorerToolbar } from '../ui/ExplorerToolbar';
 import InsightsPanel from '../ui/InsightsPanel';
+
+const EMPTY: never[] = [];
 
 function readSize(raw: string | null): number {
   const n = Number(raw);
@@ -30,30 +32,52 @@ export function EvidenceExplorerContainer() {
   const [filters, setFilters] = useState<ExplorerFilters>(DEFAULT_FILTERS);
   const [sort, setSort] = useState<SortState>({ key: 'collectedAt', dir: 'desc' });
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [flagged, setFlagged] = useState<Set<string>>(new Set());
+  const [flagged, setFlagged] = useState<ReadonlySet<string>>(() => new Set());
   const [showInsights, setShowInsights] = useState(false);
 
   useEffect(() => {
     if (data) markPerf('dataReady');
   }, [data]);
 
-  const rows = data ? sortRows(filterRows(joinCases(data.items, data.cases), filters, flagged), sort) : [];
-  const summary = summarize(rows);
-  const selected = rows.find((r) => r.id === selectedId) ?? null;
+  // The input shows every keystroke immediately; the expensive grid update runs with the
+  // deferred value at lower priority and is abandoned if the user keeps typing.
+  const deferredFilters = useDeferredValue(filters);
 
-  const changeFilters = (patch: Partial<ExplorerFilters>) => setFilters({ ...filters, ...patch });
-  const changeSort = (key: SortKey) =>
-    setSort(sort.key === key ? { key, dir: sort.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: key === 'reliability' || key === 'collectedAt' ? 'desc' : 'asc' });
-  const toggleFlag = (id: string) => {
-    const next = new Set(flagged);
-    if (next.has(id)) next.delete(id);
-    else next.add(id);
-    setFlagged(next);
-  };
-  const changeSize = (n: number) => {
-    setSelectedId(null);
-    setParams({ size: String(n) });
-  };
+  /* ---- derived data: every step recomputes only when its own inputs change ---- */
+  const joined = useMemo(() => (data ? joinCases(data.items, data.cases) : EMPTY), [data]);
+  // flags matter for filtering only in "flagged only" mode - otherwise flagging must not re-filter
+  const flagFilter = deferredFilters.flaggedOnly ? flagged : null;
+  const filtered = useMemo(() => filterRows(joined, deferredFilters, flagFilter), [joined, deferredFilters, flagFilter]);
+  const rows = useMemo(() => sortRows(filtered, sort), [filtered, sort]);
+  const summary = useMemo(() => summarize(filtered), [filtered]);
+  const byId = useMemo(() => new Map(joined.map((r) => [r.id, r])), [joined]);
+  const selected = selectedId ? (byId.get(selectedId) ?? null) : null;
+
+  /* ---- stable callbacks: memoised children keep the same props between renders ---- */
+  const changeFilters = useCallback((patch: Partial<ExplorerFilters>) => setFilters((f) => ({ ...f, ...patch })), []);
+  const changeSort = useCallback(
+    (key: SortKey) =>
+      setSort((s) => (s.key === key ? { key, dir: s.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: key === 'reliability' || key === 'collectedAt' ? 'desc' : 'asc' })),
+    [],
+  );
+  const toggleFlag = useCallback(
+    (id: string) =>
+      setFlagged((prev) => {
+        const next = new Set(prev);
+        if (next.has(id)) next.delete(id);
+        else next.add(id);
+        return next;
+      }),
+    [],
+  );
+  const changeSize = useCallback(
+    (n: number) => {
+      setSelectedId(null);
+      setParams({ size: String(n) });
+    },
+    [setParams],
+  );
+  const toggleInsights = useCallback(() => setShowInsights((v) => !v), []);
 
   return (
     <div className="explorer">
@@ -63,11 +87,11 @@ export function EvidenceExplorerContainer() {
           <>
             <div className="explorer__summary">
               <ExplorerSummaryBar summary={summary} datasetSize={data.items.length} />
-              <Button size="sm" variant="secondary" aria-pressed={showInsights} onClick={() => setShowInsights(!showInsights)}>
+              <Button size="sm" variant="secondary" aria-pressed={showInsights} onClick={toggleInsights}>
                 <BarChart3 size={14} /> {showInsights ? 'Hide insights' : 'Show insights'}
               </Button>
             </div>
-            {showInsights && <InsightsPanel rows={rows} />}
+            {showInsights && <InsightsPanel rows={filtered} />}
             <div className="explorer__body">
               <EvidenceGrid
                 rows={rows}

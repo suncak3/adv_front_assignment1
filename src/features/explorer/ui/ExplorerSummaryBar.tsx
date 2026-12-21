@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { formatPercent } from '@/shared/lib/format';
 import { countRender } from '@/shared/perf';
 import { StatTile } from '@/shared/ui';
@@ -5,7 +6,7 @@ import type { ExplorerSummary } from '../model/types';
 
 const share = (part: number, total: number) => (total ? formatPercent(part / total) : '-');
 
-export function ExplorerSummaryBar({ summary, datasetSize }: { summary: ExplorerSummary; datasetSize: number }) {
+export const ExplorerSummaryBar = memo(function ExplorerSummaryBar({ summary, datasetSize }: { summary: ExplorerSummary; datasetSize: number }) {
   countRender('ExplorerSummaryBar');
   return (
     <div className="stat-row">
@@ -19,4 +20,4 @@ export function ExplorerSummaryBar({ summary, datasetSize }: { summary: Explorer
       <StatTile label="Avg. reliability" value={formatPercent(summary.avgReliability)} hint="of matching items" />
     </div>
   );
-}
+});

@@ -1,3 +1,4 @@
+import { memo, useMemo } from 'react';
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { EvidenceType } from '@/shared/api/contracts';
 import { humanize } from '@/shared/lib/format';
@@ -24,22 +25,24 @@ function readTheme() {
 }
 
 /** Charts over the currently matching rows: stance mix per evidence type and the reliability histogram. */
-export default function InsightsPanel({ rows }: { rows: ExplorerRow[] }) {
+/** Both chart datasets in a single pass over the rows. */
+function aggregate(rows: ExplorerRow[]) {
+  const byType = new Map(TYPES.map((t) => [t, { label: humanize(t), supports: 0, contradicts: 0, neutral: 0 }]));
+  const buckets = new Array<number>(10).fill(0);
+  for (const r of rows) {
+    byType.get(r.type)![r.stance]++;
+    buckets[Math.min(9, Math.floor(r.reliability * 10))]++;
+  }
+  return {
+    byType: [...byType.values()],
+    histogram: buckets.map((count, i) => ({ label: `${i * 10}–${i * 10 + 10}%`, count })),
+  };
+}
+
+function InsightsPanel({ rows }: { rows: ExplorerRow[] }) {
   countRender('InsightsPanel');
-  const theme = readTheme();
-  const byType = TYPES.map((type) => {
-    const ofType = rows.filter((r) => r.type === type);
-    return {
-      label: humanize(type),
-      supports: ofType.filter((r) => r.stance === 'supports').length,
-      contradicts: ofType.filter((r) => r.stance === 'contradicts').length,
-      neutral: ofType.filter((r) => r.stance === 'neutral').length,
-    };
-  });
-  const histogram = Array.from({ length: 10 }, (_, i) => ({
-    label: `${i * 10}–${i * 10 + 10}%`,
-    count: rows.filter((r) => Math.min(9, Math.floor(r.reliability * 10)) === i).length,
-  }));
+  const theme = useMemo(readTheme, []);
+  const { byType, histogram } = useMemo(() => aggregate(rows), [rows]);
   const tooltip = {
     contentStyle: { background: theme.surface, border: `1px solid ${theme.grid}`, borderRadius: 8, color: theme.text, fontSize: 12 },
     cursor: { fill: theme.grid, opacity: 0.4 },
@@ -75,3 +78,6 @@ export default function InsightsPanel({ rows }: { rows: ExplorerRow[] }) {
     </div>
   );
 }
+
+/** Memoised: re-renders only when the set of matching rows changes. */
+export default memo(InsightsPanel);

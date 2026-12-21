@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Search } from 'lucide-react';
 import type { EvidenceStance, EvidenceType } from '@/shared/api/contracts';
 import { humanize } from '@/shared/lib/format';
@@ -14,7 +15,7 @@ interface Props {
   onSizeChange: (size: number) => void;
 }
 
-export function ExplorerToolbar({ filters, size, onChange, onSizeChange }: Props) {
+export const ExplorerToolbar = memo(function ExplorerToolbar({ filters, size, onChange, onSizeChange }: Props) {
   countRender('ExplorerToolbar');
   return (
     <div className="toolbar explorer-toolbar">
@@ -72,4 +73,4 @@ export function ExplorerToolbar({ filters, size, onChange, onSizeChange }: Props
       </div>
     </div>
   );
-}
+});

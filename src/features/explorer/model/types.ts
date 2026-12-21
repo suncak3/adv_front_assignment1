@@ -4,6 +4,10 @@ import type { CaseStatus, EvidenceDto, EvidenceStance, EvidenceType } from '@/sh
 export interface ExplorerRow extends EvidenceDto {
   caseTitle: string;
   caseStatus: CaseStatus | null;
+  /** collectedAt as epoch ms, parsed once instead of on every comparison */
+  collectedAtMs: number;
+  /** lower-cased haystack of all searchable fields, built once per dataset */
+  searchText: string;
 }
 
 export interface ExplorerFilters {

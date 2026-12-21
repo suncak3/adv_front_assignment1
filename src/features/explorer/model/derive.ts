@@ -1,52 +1,80 @@
 import type { ArchiveCaseDto, EvidenceDto } from '@/shared/api/contracts';
 import type { ExplorerFilters, ExplorerRow, ExplorerSummary, SortState } from './types';
 
-/** Attaches the case title and status to every evidence item. */
+/**
+ * Pure data pipeline of the explorer: join -> filter -> sort -> summarise.
+ * Each step is memoised separately by the container, so a change only re-runs
+ * the steps that depend on it (e.g. sorting never re-joins or re-filters).
+ */
+
+/**
+ * Attaches the case to every evidence item. Uses a Map index (O(n + m)) instead of
+ * `cases.find` per item (O(n·m)), and precomputes what filtering and sorting need:
+ * a lower-cased search string and a numeric timestamp.
+ */
 export function joinCases(items: EvidenceDto[], cases: ArchiveCaseDto[]): ExplorerRow[] {
+  const byId = new Map(cases.map((c) => [c.id, c]));
   return items.map((item) => {
-    const c = cases.find((x) => x.id === item.caseId);
-    return { ...item, caseTitle: c?.title ?? 'Unknown case', caseStatus: c?.status ?? null };
+    const c = byId.get(item.caseId);
+    const caseTitle = c?.title ?? 'Unknown case';
+    return {
+      ...item,
+      caseTitle,
+      caseStatus: c?.status ?? null,
+      collectedAtMs: Date.parse(item.collectedAt),
+      searchText: `${item.title}\n${item.source}\n${item.excerpt}\n${item.topic}\n${caseTitle}\n${item.id}`.toLowerCase(),
+    };
   });
 }
 
-export function filterRows(rows: ExplorerRow[], filters: ExplorerFilters, flagged: Set<string>): ExplorerRow[] {
+/** `flagged` is only consulted when the "flagged only" filter is on. */
+export function filterRows(rows: ExplorerRow[], filters: ExplorerFilters, flagged: ReadonlySet<string> | null): ExplorerRow[] {
   const q = filters.search.trim().toLowerCase();
-  return rows.filter((r) => {
-    if (filters.type !== 'all' && r.type !== filters.type) return false;
-    if (filters.stance !== 'all' && r.stance !== filters.stance) return false;
-    if (r.reliability < filters.minReliability) return false;
-    if (filters.flaggedOnly && !flagged.has(r.id)) return false;
-    if (!q) return true;
-    return (
-      r.title.toLowerCase().includes(q) ||
-      r.source.toLowerCase().includes(q) ||
-      r.excerpt.toLowerCase().includes(q) ||
-      r.topic.toLowerCase().includes(q) ||
-      r.caseTitle.toLowerCase().includes(q) ||
-      r.id.toLowerCase().includes(q)
-    );
-  });
+  const { type, stance, minReliability, flaggedOnly } = filters;
+  if (!q && type === 'all' && stance === 'all' && minReliability === 0 && !flaggedOnly) return rows;
+  return rows.filter(
+    (r) =>
+      (type === 'all' || r.type === type) &&
+      (stance === 'all' || r.stance === stance) &&
+      r.reliability >= minReliability &&
+      (!flaggedOnly || !!flagged?.has(r.id)) &&
+      (!q || r.searchText.includes(q)),
+  );
 }
+
+// One collator for all comparisons: String#localeCompare builds locale data on every call.
+const collator = new Intl.Collator('en', { sensitivity: 'base' });
 
 export function sortRows(rows: ExplorerRow[], sort: SortState): ExplorerRow[] {
   const sign = sort.dir === 'asc' ? 1 : -1;
-  return [...rows].sort((a, b) => {
-    switch (sort.key) {
-      case 'reliability':
-        return (a.reliability - b.reliability) * sign;
-      case 'collectedAt':
-        return (new Date(a.collectedAt).getTime() - new Date(b.collectedAt).getTime()) * sign;
-      default:
-        return a[sort.key].localeCompare(b[sort.key]) * sign;
-    }
-  });
+  const key = sort.key;
+  const compare =
+    key === 'reliability'
+      ? (a: ExplorerRow, b: ExplorerRow) => (a.reliability - b.reliability) * sign
+      : key === 'collectedAt'
+        ? (a: ExplorerRow, b: ExplorerRow) => (a.collectedAtMs - b.collectedAtMs) * sign
+        : (a: ExplorerRow, b: ExplorerRow) => collator.compare(a[key], b[key]) * sign;
+  return [...rows].sort(compare);
 }
 
+/** Single pass over the rows instead of one filter() per statistic. */
 export function summarize(rows: ExplorerRow[]): ExplorerSummary {
-  const supports = rows.filter((r) => r.stance === 'supports').length;
-  const contradicts = rows.filter((r) => r.stance === 'contradicts').length;
-  const neutral = rows.filter((r) => r.stance === 'neutral').length;
-  const avgReliability = rows.length ? rows.reduce((sum, r) => sum + r.reliability, 0) / rows.length : null;
-  const cases = new Set(rows.map((r) => r.caseId)).size;
-  return { total: rows.length, supports, contradicts, neutral, avgReliability, cases };
+  let supports = 0;
+  let contradicts = 0;
+  let reliability = 0;
+  const cases = new Set<string>();
+  for (const r of rows) {
+    if (r.stance === 'supports') supports++;
+    else if (r.stance === 'contradicts') contradicts++;
+    reliability += r.reliability;
+    cases.add(r.caseId);
+  }
+  return {
+    total: rows.length,
+    supports,
+    contradicts,
+    neutral: rows.length - supports - contradicts,
+    avgReliability: rows.length ? reliability / rows.length : null,
+    cases: cases.size,
+  };
 }
