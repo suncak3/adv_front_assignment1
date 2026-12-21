@@ -6,7 +6,7 @@ import { Badge, ConfidenceMeter } from '@/shared/ui';
 import type { ExplorerRow } from '../model/types';
 
 /** Side panel with the full record of the selected evidence item. */
-export const EvidenceDetails = memo(function EvidenceDetails({
+export const EvidenceDetails = /* @__PURE__ */ memo(function EvidenceDetails({
   row,
   flagged,
   onToggleFlag,

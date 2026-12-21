@@ -14,7 +14,7 @@ const COLUMNS: Array<{ key: SortKey | null; label: string; num?: boolean }> = [
   { key: 'collectedAt', label: 'Collected', num: true },
 ];
 
-export const EvidenceGridHeader = memo(function EvidenceGridHeader({ sort, onSort }: { sort: SortState; onSort: (key: SortKey) => void }) {
+export const EvidenceGridHeader = /* @__PURE__ */ memo(function EvidenceGridHeader({ sort, onSort }: { sort: SortState; onSort: (key: SortKey) => void }) {
   countRender('EvidenceGridHeader');
   return (
     <div role="row" className="egrid__row egrid__row--head">

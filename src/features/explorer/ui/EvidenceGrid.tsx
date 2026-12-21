@@ -42,7 +42,7 @@ interface Props extends RowData {
  * Virtualised data grid: only the rows inside the viewport (plus a few overscan rows)
  * are mounted, so the DOM holds ~20 rows whether the archive has 2,000 or 10,000 items.
  */
-export const EvidenceGrid = memo(function EvidenceGrid({ rows, sort, selectedId, flagged, onSort, onSelect, onToggleFlag }: Props) {
+export const EvidenceGrid = /* @__PURE__ */ memo(function EvidenceGrid({ rows, sort, selectedId, flagged, onSort, onSelect, onToggleFlag }: Props) {
   return (
     <div className="egrid" role="grid" aria-rowcount={rows.length + 1}>
       <EvidenceGridHeader sort={sort} onSort={onSort} />

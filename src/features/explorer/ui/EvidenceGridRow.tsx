@@ -21,7 +21,7 @@ interface Props {
  * One grid row. Memoised: it re-renders only when its own row object, selection or flag
  * state changes - not when the user types, sorts or selects another row.
  */
-export const EvidenceGridRow = memo(function EvidenceGridRow({ row, selected, flagged, onSelect, onToggleFlag, style }: Props) {
+export const EvidenceGridRow = /* @__PURE__ */ memo(function EvidenceGridRow({ row, selected, flagged, onSelect, onToggleFlag, style }: Props) {
   countRender('EvidenceGridRow');
   return (
     <div

@@ -16,7 +16,9 @@ import { ExplorerToolbar } from '../ui/ExplorerToolbar';
 // Component-level code splitting: the charts (and recharts, ~100 kB gzip) are only
 // downloaded when the user opens the insights panel, not with the explorer page.
 const loadInsights = () => import('../ui/InsightsPanel');
-const InsightsPanel = lazy(loadInsights);
+// PURE: the app shell imports this feature's barrel for its DI token only; without the
+// annotation Rollup must keep this top-level call, and with it the whole explorer, in the entry chunk.
+const InsightsPanel = /* @__PURE__ */ lazy(loadInsights);
 /** Starts the chunk download on hover/focus, so it is usually ready by the time of the click. */
 const preloadInsights = () => void loadInsights();
 

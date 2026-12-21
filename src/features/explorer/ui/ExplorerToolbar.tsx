@@ -15,7 +15,7 @@ interface Props {
   onSizeChange: (size: number) => void;
 }
 
-export const ExplorerToolbar = memo(function ExplorerToolbar({ filters, size, onChange, onSizeChange }: Props) {
+export const ExplorerToolbar = /* @__PURE__ */ memo(function ExplorerToolbar({ filters, size, onChange, onSizeChange }: Props) {
   countRender('ExplorerToolbar');
   return (
     <div className="toolbar explorer-toolbar">

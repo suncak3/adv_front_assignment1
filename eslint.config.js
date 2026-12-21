@@ -40,7 +40,7 @@ const featureBoundaries = FEATURES.map((feature) => ({
 }));
 
 export default tseslint.config(
-  { ignores: ['dist', 'dist-profile', 'node_modules', 'coverage', 'perf/reports'] },
+  { ignores: ['dist', 'dist-profile', 'node_modules', 'coverage', 'perf/reports', 'perf/.tmp'] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ['**/*.{ts,tsx}'],

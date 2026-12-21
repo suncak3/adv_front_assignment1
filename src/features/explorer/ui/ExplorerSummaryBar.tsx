@@ -6,7 +6,7 @@ import type { ExplorerSummary } from '../model/types';
 
 const share = (part: number, total: number) => (total ? formatPercent(part / total) : '-');
 
-export const ExplorerSummaryBar = memo(function ExplorerSummaryBar({ summary, datasetSize }: { summary: ExplorerSummary; datasetSize: number }) {
+export const ExplorerSummaryBar = /* @__PURE__ */ memo(function ExplorerSummaryBar({ summary, datasetSize }: { summary: ExplorerSummary; datasetSize: number }) {
   countRender('ExplorerSummaryBar');
   return (
     <div className="stat-row">
