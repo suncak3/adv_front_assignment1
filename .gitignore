@@ -7,3 +7,6 @@ coverage
 .idea
 .DS_Store
 .vscode
+dist-profile
+perf/.tmp
+.playwright-mcp
