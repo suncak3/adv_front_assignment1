@@ -41,14 +41,28 @@ const INSTRUMENT = () => {
   document.addEventListener('DOMContentLoaded', () => mo.observe(document.body, { childList: true, subtree: true }));
 };
 
+/**
+ * Waits until the page is idle: no long task AND no React rendering activity for `quietMs`.
+ * Long tasks alone are not enough: concurrent rendering (useDeferredValue) works in ~5 ms
+ * slices that never form a long task, so a background render could otherwise spill into
+ * the next scenario. Render counters and commits reveal that activity.
+ */
 async function waitQuiet(page, quietMs = 700) {
   await sleep(250);
   await page.waitForFunction(
     (q) => {
+      const p = window.__perf;
+      const activity = (p ? Object.values(p.renders).reduce((a, b) => a + b, 0) + p.commits.length : 0) + window.__longtasks.length;
+      const now = performance.now();
+      if (activity !== window.__quietActivity) {
+        window.__quietActivity = activity;
+        window.__quietSince = now;
+      }
       const lt = window.__longtasks.at(-1);
-      return !lt || performance.now() - (lt.start + lt.duration) > q;
+      const busyUntil = Math.max(window.__quietSince ?? 0, lt ? lt.start + lt.duration : 0);
+      return now - busyUntil > q;
     },
-    { polling: 100, timeout: 180_000 },
+    { polling: 50, timeout: 180_000 },
     quietMs,
   );
 }

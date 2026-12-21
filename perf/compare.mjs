@@ -28,7 +28,8 @@ function table(title, sources, rows) {
   if (!present.length) return '';
   let md = `### ${title}\n\n| Metric | ${present.map((s) => s.label).join(' | ')} | Improvement |\n|---|${present.map(() => '---:').join('|')}|---:|\n`;
   for (const [name, path, digits = 0, higherIsBetter = false] of rows) {
-    const values = present.map((s) => get(s.data, path));
+    // a component that never rendered has no counter at all: that is 0 renders, not a missing value
+    const values = present.map((s) => get(s.data, path) ?? (path.includes('.renders.') ? 0 : undefined));
     md += `| ${name} | ${values.map((v) => fmt(v, digits)).join(' | ')} | ${improvement(values[0], values.at(-1), higherIsBetter)} |\n`;
   }
   return md + '\n';
