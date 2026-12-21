@@ -80,6 +80,24 @@ export interface EvidenceDto {
 
 export type CreateEvidenceRequest = Omit<EvidenceDto, 'id' | 'caseId' | 'collectedAt'>;
 
+/** Minimal case reference shipped with the organisation-wide evidence archive. */
+export interface ArchiveCaseDto {
+  id: ID;
+  title: string;
+  status: CaseStatus;
+  category: CaseCategory;
+  priority: CasePriority;
+}
+
+/**
+ * Organisation-wide evidence archive (all cases, active and historical).
+ * Items reference cases by id only, as a normalised REST payload would; the client joins them.
+ */
+export interface EvidenceArchiveDto {
+  items: EvidenceDto[];
+  cases: ArchiveCaseDto[];
+}
+
 /* ---------- Multi-agent investigation ---------- */
 
 export type AgentRole = 'planner' | 'collector' | 'analyst' | 'verifier' | 'reporter';

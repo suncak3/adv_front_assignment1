@@ -15,6 +15,7 @@ import type {
 import type { HttpRequest } from '@/core/http/HttpClient';
 import { createId } from '@/shared/lib/id';
 import { AGENT_ORDER, buildRunScript, materializeRun, MODEL_NAME } from './agentEngine';
+import { generateArchive } from './archive';
 import { MockDatabase } from './db';
 import { DEMO_PASSWORD } from './seed';
 
@@ -317,6 +318,12 @@ export class MockServer {
         verdicts: verdicts.map((verdict) => ({ verdict, count: claims.filter((c) => c.verdict === verdict).length })),
       };
       return ok(summary);
+    });
+
+    /* ---------- evidence archive (organisation-wide explorer) ---------- */
+    this.on('GET', '/evidence/archive', ({ query }) => {
+      const size = Math.min(20_000, Math.max(100, Math.round(Number(query.size ?? 5000)) || 5000));
+      return ok(generateArchive(db.state, size));
     });
 
     /* ---------- developer tools ---------- */

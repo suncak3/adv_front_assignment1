@@ -10,7 +10,7 @@ import tseslint from 'typescript-eslint';
  *  - a feature may only use another feature through its public API (index.ts) - deep imports are forbidden;
  *  - features never import pages/ or the app composition root (except typed store hooks).
  */
-const FEATURES = ['auth', 'cases', 'evidence', 'investigation', 'analytics', 'notifications', 'settings'];
+const FEATURES = ['auth', 'cases', 'evidence', 'investigation', 'analytics', 'notifications', 'settings', 'explorer'];
 
 const featureBoundaries = FEATURES.map((feature) => ({
   files: [`src/features/${feature}/**/*.{ts,tsx}`],
@@ -40,7 +40,7 @@ const featureBoundaries = FEATURES.map((feature) => ({
 }));
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules', 'coverage'] },
+  { ignores: ['dist', 'dist-profile', 'node_modules', 'coverage', 'perf/reports'] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ['**/*.{ts,tsx}'],

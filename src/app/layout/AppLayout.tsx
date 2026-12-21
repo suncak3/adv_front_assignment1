@@ -1,4 +1,4 @@
-import { Bell, FolderOpen, LayoutDashboard, Settings, Workflow, type LucideIcon } from 'lucide-react';
+import { Bell, FolderOpen, LayoutDashboard, ScanSearch, Settings, Workflow, type LucideIcon } from 'lucide-react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { useAppSelector } from '@/app/hooks';
 import { UserMenu } from '@/features/auth';
@@ -20,6 +20,7 @@ const NAV: Array<{ label: string; items: NavItem[] }> = [
     items: [
       { to: '/', label: 'Overview', icon: LayoutDashboard, end: true },
       { to: '/cases', label: 'Cases', icon: FolderOpen },
+      { to: '/explorer', label: 'Evidence explorer', icon: ScanSearch },
       { to: '/runs', label: 'Agent runs', icon: Workflow },
     ],
   },

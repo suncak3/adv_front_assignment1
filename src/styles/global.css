@@ -1872,6 +1872,225 @@ a:focus-visible {
 /* ==========================================================================
    Responsive
    ========================================================================== */
+/* ---------- Evidence explorer ---------- */
+.explorer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.explorer-toolbar {
+  gap: 12px;
+}
+.explorer-toolbar select {
+  width: auto;
+}
+.explorer-toolbar__range {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 150px;
+}
+.explorer-toolbar__check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.toolbar__spacer {
+  flex: 1;
+}
+.explorer__summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.explorer__summary .stat-row {
+  flex: 1;
+}
+.explorer__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 16px;
+  align-items: start;
+}
+.explorer-toolbar .search {
+  min-width: 240px;
+  max-width: 360px;
+}
+.egrid .meter {
+  min-width: 0;
+}
+.egrid .meter__value {
+  width: 32px;
+}
+.egrid {
+  --egrid-row: 56px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.egrid__body {
+  height: min(640px, 70vh);
+  overflow-y: auto;
+  contain: strict;
+}
+.egrid__row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 2.2fr) minmax(0, 1.5fr) 96px 112px minmax(0, 1fr) 118px 96px;
+  align-items: center;
+  height: var(--egrid-row);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.egrid__row:hover {
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+}
+.egrid__row--selected,
+.egrid__row--selected:hover {
+  background: var(--accent-soft);
+}
+.egrid__row--head {
+  height: 38px;
+  cursor: default;
+  border-bottom-color: var(--border-strong);
+  background: var(--surface-1);
+}
+.egrid__row--head:hover {
+  background: var(--surface-1);
+}
+.egrid__cell {
+  padding: 0 8px;
+  min-width: 0;
+  font-size: 13px;
+}
+.egrid__cell--flag {
+  padding: 0 0 0 8px;
+}
+.egrid__cell--num {
+  text-align: right;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.egrid__cell--clip,
+.egrid__title,
+.egrid__sub {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.egrid__title {
+  font-weight: 500;
+}
+.egrid__title--plain {
+  font-weight: 400;
+}
+.egrid__sub {
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+.egrid__head {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+.egrid__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.egrid__sort:hover,
+.egrid__sort--active {
+  color: var(--text-primary);
+}
+.egrid__flag {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+}
+.egrid__flag:hover {
+  background: var(--surface-2);
+  color: var(--text-primary);
+}
+.egrid__flag--on {
+  color: var(--warning);
+}
+.explorer-details {
+  position: sticky;
+  top: 72px;
+}
+.explorer-details--empty {
+  padding: 24px 16px;
+  text-align: center;
+}
+.explorer-details__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.explorer-details__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.explorer-details__badges {
+  display: flex;
+  gap: 6px;
+}
+.explorer-details__excerpt {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 2px solid var(--accent);
+  background: var(--surface-2);
+  font-size: 13px;
+}
+.explorer-details__meta {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 8px 12px;
+  margin: 0;
+  font-size: 13px;
+}
+.explorer-details__meta dt {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  padding-top: 2px;
+}
+.explorer-details__meta dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1280px) {
+  .explorer__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .explorer-details {
+    position: static;
+  }
+}
+
 @media (max-width: 1100px) {
   .workspace,
   .grid--2-1 {

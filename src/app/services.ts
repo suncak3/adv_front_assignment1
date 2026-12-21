@@ -5,6 +5,7 @@ import { createAnalyticsApi } from '@/features/analytics';
 import { createAuthApi, type AuthDeps } from '@/features/auth';
 import { createCasesApi, type CasesDeps } from '@/features/cases';
 import { createEvidenceApi, type EvidenceDeps } from '@/features/evidence';
+import { createExplorerApi, type ExplorerApi } from '@/features/explorer';
 import { createInvestigationApi, type InvestigationDeps } from '@/features/investigation';
 import { createNotificationsApi, type NotificationsDeps } from '@/features/notifications';
 import { createSettingsApi, type SettingsDeps } from '@/features/settings';
@@ -22,6 +23,7 @@ export type AppServices = AuthDeps &
   SettingsDeps & {
     http: HttpClient;
     analyticsApi: ReturnType<typeof createAnalyticsApi>;
+    explorerApi: ExplorerApi;
     /** present only in mock mode - lets the app forward developer network settings */
     mockServer: MockServer | null;
     setUnauthorizedHandler(handler: () => void): void;
@@ -60,6 +62,7 @@ export function createAppServices({
     notificationsApi: createNotificationsApi(http),
     settingsApi: createSettingsApi(http),
     analyticsApi: createAnalyticsApi(http),
+    explorerApi: createExplorerApi(http),
     setUnauthorizedHandler: (handler) => {
       unauthorizedHandler = handler;
     },
