@@ -144,10 +144,11 @@ async function runOnce(browser, baseUrl, i) {
   });
 
   /* ---- select a row (opens the details panel) ---- */
-  result.selectRow = await measure(page, () => page.click('[data-row-id]:nth-child(6)'));
+  // rows are addressed by DOM order (the n-th row on screen), which works for plain and virtualised grids
+  result.selectRow = await measure(page, async () => (await page.$$('[data-row-id]'))[5].click());
 
   /* ---- flag a row ---- */
-  result.toggleFlag = await measure(page, () => page.click('[data-row-id]:nth-child(3) .egrid__flag'));
+  result.toggleFlag = await measure(page, async () => (await page.$$('[data-row-id] .egrid__flag'))[2].click());
 
   /* ---- sort by reliability ---- */
   result.sort = await measure(page, () => clickByText(page, '.egrid__sort', 'Reliability'));
