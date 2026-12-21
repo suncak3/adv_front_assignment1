@@ -83,12 +83,12 @@ console.log(`saved ${OUT}/REPORT.md (${report.split(/\s+/).length} words)`);
 /* ---------- screenshots ---------- */
 const SHOTS = [
   ['React DevTools Profiler', [
-    ['devtools-profiler-baseline', 'Baseline: typing in the search box. Each keystroke is one commit in which the container and every one of the 5,000 EvidenceGridRow components render.'],
-    ['devtools-profiler-optimized', 'Optimised: the same keystrokes. Commits are short, and only the rows in the viewport render; memoised components are skipped (grey).'],
+    ['devtools-profiler-baseline', 'Baseline: typing "invoice". The commit shown takes 249.9 ms: 72.2 ms in EvidenceExplorerContainer itself (filtering, sorting and summarising inline) and 177.5 ms in EvidenceGrid, which re-renders every row. Nothing in the tree is memoised, so the whole subtree renders on each keystroke.'],
+    ['devtools-profiler-optimized', 'Optimised: the same keystrokes. The commit shown takes 5.3 ms in total (EvidenceExplorerContainer 1.9 ms); under the virtualised List only the rows in the viewport render, and memoised parts of the tree are skipped (grey, hatched).'],
   ]],
   ['Chrome DevTools — Performance panel', [
-    ['devtools-performance-baseline', 'Baseline: one keystroke produces a long task (red) dominated by React rendering and by style recalculation and layout of the full grid.'],
-    ['devtools-performance-optimized', 'Optimised: the same keystroke is handled within a frame; there is no long task.'],
+    ['devtools-performance-baseline', 'Baseline: typing "invoice". The panel reports INP 1,425 ms; every keystroke is a long task (red corner) of several hundred milliseconds spent in React rendering (perf…Root / flush…) and layout of the full grid. Scripting 1,586 ms and rendering 665 ms in a 3.7 s recording.'],
+    ['devtools-performance-optimized', 'Optimised: the same input. INP 43 ms and no long tasks while typing; scripting 106 ms and rendering 62 ms in a 4.5 s recording. Captured in a regular Chrome profile, so extensions appear in the third-party list; they do not touch the page’s main-thread work shown here.'],
   ]],
   ['Lighthouse (mobile preset)', [
     ['lighthouse-baseline-explorer', `Baseline, /explorer: score {{lb.explorer.score}}, TBT {{lb.explorer.tbtMs}} ms.`],
