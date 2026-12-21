@@ -4,7 +4,7 @@ A modular React single-page application for **evidence-based reasoning and autom
 
 The application is the frontend for the research topic *"Development of a multi-agent method based on large language models for evidence-based reasoning and automated investigations"*. An investigator opens a **case**, states a **hypothesis**, attaches **evidence** (documents, logs, testimonies, transactions, media) and launches a pipeline of five agents — **Planner → Evidence Collector → Analyst → Verifier → Reporter**. The agents break the hypothesis into sub-questions, draft **claims** linked to supporting and contradicting evidence, cross-check them, score confidence and write a conclusion with citations.
 
-> Built for *Advanced Frontend — Assignment 1: Design and implementation of a modular frontend application architecture*.
+> Built for *Advanced Frontend — Assignment 1: Design and implementation of a modular frontend application architecture* and *Assignment 2: Performance profiling and optimization of a data-intensive frontend application* (see [Assignment 2](#assignment-2--performance-profiling-and-optimization)).
 
 ![Case workspace](docs/images/case-workspace.jpg)
 
@@ -29,6 +29,7 @@ The application is the frontend for the research topic *"Development of a multi-
 | **Dashboard & data visualisation** (`features/analytics`) | KPI tiles and charts (confidence trend, claim verdicts, evidence types, agent step durations), each chart switchable to a table |
 | **Notifications** (`features/notifications`) | Server-backed inbox, header bell with unread counter, toast messages |
 | **Settings** (`features/settings`) | Light / dark / system theme, notification preferences, mock API latency and failure rate, demo data reset |
+| **Evidence explorer** (`features/explorer`) | Organisation-wide archive of 2k / 5k / 10k evidence items: full-text search, filters, sorting, flags, details panel and lazy-loaded charts in a virtualised data grid (Assignment 2) |
 
 Cross-feature behaviour (for example *"agents finished → notification + case refresh"* or *"evidence changed → mark the last run as outdated"*) is wired in one place, [`src/app/listeners.ts`](src/app/listeners.ts). The features themselves never import each other.
 
@@ -70,6 +71,9 @@ Open http://localhost:5173 and sign in with a demo account:
 | `npm test` | Run all tests once (`npm run test:watch` for watch mode) |
 | `npm run lint` | ESLint, including the architectural import rules |
 | `npm run typecheck` | TypeScript only |
+| `npm run build:profile` | Production build with React profiling enabled (`dist-profile/`), used by the benchmark |
+| `npm run build:analyze` | Production build plus a bundle treemap in `perf/reports/bundle-treemap.html` |
+| `npm run perf:bench` / `npm run perf:lighthouse` | Performance benchmark / Lighthouse audit, see [`perf/README.md`](perf/README.md) |
 
 ### Configuration
 
@@ -146,13 +150,39 @@ sequenceDiagram
 
 More detail: [`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md) (project structure) and [`docs/REPORT.md`](docs/REPORT.md) (technical report: patterns, evaluation, comparison with other architectures).
 
+## Assignment 2 — Performance profiling and optimization
+
+The **Evidence explorer** (`/explorer`) shows an organisation-wide archive of 2,000 / 5,000 / 10,000 evidence items. It was first written without optimisations, profiled, and then optimised step by step:
+
+| Version | Branch / commit | Techniques |
+| --- | --- | --- |
+| Baseline | [`a2-baseline`](https://github.com/suncak3/adv_front_assignment1/tree/a2-baseline) | none: inline data processing, no memoisation, every row in the DOM, one bundle |
+| S1 | `cfc26e5` | efficient data pipeline, `useMemo`, `React.memo`, `useCallback`, `useDeferredValue` |
+| S2 | `2c13fce` | + `react-window` list virtualisation |
+| Optimised | `main` | + route- and component-level lazy loading, vendor chunks, `/* @__PURE__ */` tree-shaking fix |
+
+Results with 5,000 rows (medians, details in the report):
+
+| Metric | Baseline | Optimised |
+| --- | ---: | ---: |
+| Worst keystroke latency (INP) in search | 1,368 ms | 16 ms |
+| Sorting / selecting a row | 3,520 / 1,408 ms | 32 / 24 ms |
+| Total Blocking Time while the explorer loads | 3,349 ms | 1 ms |
+| DOM nodes | 174,326 | 1,092 |
+| Lighthouse performance, `/explorer` / `/login` | 65 / 95 | 93 / 100 |
+| JavaScript needed to start (gzip) | 257.5 KB | 136.6 KB |
+
+- Technical report: [`docs/assignment2/REPORT.md`](docs/assignment2/REPORT.md) ([PDF](docs/assignment2/REPORT.pdf))
+- Profiling screenshots: [`docs/assignment2/SCREENSHOTS.md`](docs/assignment2/SCREENSHOTS.md)
+- Measurement toolkit and how to reproduce every number: [`perf/README.md`](perf/README.md); raw results in [`perf/results/`](perf/results), full comparison tables in [`perf/results/SUMMARY.md`](perf/results/SUMMARY.md)
+
 ## Testing
 
 ```bash
 npm test
 ```
 
-18 tests cover the agent engine scoring rules, out-of-order response handling in the cases slice, hierarchical DI resolution, `AsyncView` states, and **integration tests** that run the real store, services, listeners and mock API together (login, a complete multi-agent run that triggers a notification, stale marking, simulated network failure).
+27 tests cover the agent engine scoring rules, the explorer's data pipeline (join, filters, sorting, summary) and the deterministic archive generator, out-of-order response handling in the cases slice, hierarchical DI resolution, `AsyncView` states, and **integration tests** that run the real store, services, listeners and mock API together (login, a complete multi-agent run that triggers a notification, stale marking, simulated network failure).
 
 ## About the mock backend
 
