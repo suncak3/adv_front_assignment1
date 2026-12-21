@@ -1,10 +1,10 @@
-import { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { BarChart3 } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { useInject } from '@/core/di';
 import { useAsync } from '@/shared/hooks';
 import { countRender, markPerf } from '@/shared/perf';
-import { AsyncView, Button } from '@/shared/ui';
+import { AsyncView, Button, LoadingState } from '@/shared/ui';
 import { ExplorerApiToken } from '../api/explorerApi';
 import { filterRows, joinCases, sortRows, summarize } from '../model/derive';
 import { DATASET_SIZES, DEFAULT_DATASET_SIZE, DEFAULT_FILTERS, type ExplorerFilters, type SortKey, type SortState } from '../model/types';
@@ -12,7 +12,13 @@ import { EvidenceDetails } from '../ui/EvidenceDetails';
 import { EvidenceGrid } from '../ui/EvidenceGrid';
 import { ExplorerSummaryBar } from '../ui/ExplorerSummaryBar';
 import { ExplorerToolbar } from '../ui/ExplorerToolbar';
-import InsightsPanel from '../ui/InsightsPanel';
+
+// Component-level code splitting: the charts (and recharts, ~100 kB gzip) are only
+// downloaded when the user opens the insights panel, not with the explorer page.
+const loadInsights = () => import('../ui/InsightsPanel');
+const InsightsPanel = lazy(loadInsights);
+/** Starts the chunk download on hover/focus, so it is usually ready by the time of the click. */
+const preloadInsights = () => void loadInsights();
 
 const EMPTY: never[] = [];
 
@@ -87,11 +93,22 @@ export function EvidenceExplorerContainer() {
           <>
             <div className="explorer__summary">
               <ExplorerSummaryBar summary={summary} datasetSize={data.items.length} />
-              <Button size="sm" variant="secondary" aria-pressed={showInsights} onClick={toggleInsights}>
+              <Button
+                size="sm"
+                variant="secondary"
+                aria-pressed={showInsights}
+                onClick={toggleInsights}
+                onPointerEnter={preloadInsights}
+                onFocus={preloadInsights}
+              >
                 <BarChart3 size={14} /> {showInsights ? 'Hide insights' : 'Show insights'}
               </Button>
             </div>
-            {showInsights && <InsightsPanel rows={filtered} />}
+            {showInsights && (
+              <Suspense fallback={<LoadingState label="Loading charts…" />}>
+                <InsightsPanel rows={filtered} />
+              </Suspense>
+            )}
             <div className="explorer__body">
               <EvidenceGrid
                 rows={rows}

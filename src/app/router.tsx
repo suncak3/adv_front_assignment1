@@ -1,21 +1,26 @@
+import { lazy, Suspense, type ReactNode } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import { RequireAuth } from '@/features/auth';
-import CaseWorkspacePage from '@/pages/CaseWorkspacePage';
-import CasesPage from '@/pages/CasesPage';
-import DashboardPage from '@/pages/DashboardPage';
-import ExplorerPage from '@/pages/ExplorerPage';
-import LoginPage from '@/pages/LoginPage';
-import NotFoundPage from '@/pages/NotFoundPage';
-import NotificationsPage from '@/pages/NotificationsPage';
-import ProfilePage from '@/pages/ProfilePage';
-import RunsPage from '@/pages/RunsPage';
-import SettingsPage from '@/pages/SettingsPage';
+import { LoadingState } from '@/shared/ui';
 import { AppLayout } from './layout/AppLayout';
 
-// Every page (and the features and libraries it pulls in) is imported statically,
-// so the whole application ships in one entry bundle.
+// Route-level code splitting: each page (and the features and libraries only it uses,
+// e.g. recharts for the dashboard) is a separate chunk, downloaded on first navigation.
+const DashboardPage = lazy(() => import('@/pages/DashboardPage'));
+const CasesPage = lazy(() => import('@/pages/CasesPage'));
+const CaseWorkspacePage = lazy(() => import('@/pages/CaseWorkspacePage'));
+const ExplorerPage = lazy(() => import('@/pages/ExplorerPage'));
+const RunsPage = lazy(() => import('@/pages/RunsPage'));
+const NotificationsPage = lazy(() => import('@/pages/NotificationsPage'));
+const SettingsPage = lazy(() => import('@/pages/SettingsPage'));
+const ProfilePage = lazy(() => import('@/pages/ProfilePage'));
+const LoginPage = lazy(() => import('@/pages/LoginPage'));
+const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
+
+const page = (node: ReactNode) => <Suspense fallback={<LoadingState />}>{node}</Suspense>;
+
 export const router = createBrowserRouter([
-  { path: '/login', element: <LoginPage /> },
+  { path: '/login', element: page(<LoginPage />) },
   {
     element: (
       <RequireAuth>
@@ -23,15 +28,15 @@ export const router = createBrowserRouter([
       </RequireAuth>
     ),
     children: [
-      { index: true, element: <DashboardPage /> },
-      { path: 'cases', element: <CasesPage /> },
-      { path: 'cases/:caseId', element: <CaseWorkspacePage /> },
-      { path: 'explorer', element: <ExplorerPage /> },
-      { path: 'runs', element: <RunsPage /> },
-      { path: 'notifications', element: <NotificationsPage /> },
-      { path: 'settings', element: <SettingsPage /> },
-      { path: 'profile', element: <ProfilePage /> },
-      { path: '*', element: <NotFoundPage /> },
+      { index: true, element: page(<DashboardPage />) },
+      { path: 'cases', element: page(<CasesPage />) },
+      { path: 'cases/:caseId', element: page(<CaseWorkspacePage />) },
+      { path: 'explorer', element: page(<ExplorerPage />) },
+      { path: 'runs', element: page(<RunsPage />) },
+      { path: 'notifications', element: page(<NotificationsPage />) },
+      { path: 'settings', element: page(<SettingsPage />) },
+      { path: 'profile', element: page(<ProfilePage />) },
+      { path: '*', element: page(<NotFoundPage />) },
     ],
   },
 ]);
