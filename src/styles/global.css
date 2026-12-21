@@ -2113,6 +2113,9 @@ a:focus-visible {
 @media (max-width: 860px) {
   .shell {
     grid-template-columns: 1fr;
+    /* sidebar keeps its own height; without this, implicit rows share the spare height,
+       so the sidebar shrinks (and the page jumps) when a lazy page replaces its fallback */
+    grid-template-rows: auto 1fr;
   }
   .sidebar {
     position: static;
